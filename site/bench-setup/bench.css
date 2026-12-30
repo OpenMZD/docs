@@ -1,0 +1,779 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+/* Bench CMU wiring guide styles, tuned for OpenMZD Dark Obsidian and Light Paper themes. */
+
+.bench-wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 40px 28px 84px;
+}
+
+.bench-crumb {
+  margin-bottom: 14px;
+  font-size: 13px;
+  color: var(--dim);
+}
+
+.bench-crumb a {
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.bench-crumb a:hover {
+  color: var(--accent-hi);
+}
+
+.bench-wrap h1 {
+  margin: 0 0 10px;
+  color: var(--text-strong);
+  font-size: clamp(28px, 4vw, 38px);
+  line-height: 1.12;
+  font-weight: 750;
+  letter-spacing: -0.035em;
+}
+
+.bench-guide {
+  --batt: #ff9eab;
+  --batt-bg: #3b1c26;
+  --acc: #f8d47c;
+  --acc-bg: #3a3019;
+  --ground: #7ce4bb;
+  --ground-bg: #15352c;
+  --lin: #d7b8ff;
+  --lin-bg: #2e2246;
+  --uart: #93caff;
+  --uart-bg: #19314b;
+  --quiet: #9aa7ba;
+  --quiet-bg: #171e29;
+  --edge: #3a485e;
+  --edge-strong: #536580;
+  --panel: var(--bg-elev);
+  color: var(--text);
+}
+
+[data-theme="light"] .bench-guide {
+  --batt: #a91d31;
+  --batt-bg: #fce4e8;
+  --acc: #835400;
+  --acc-bg: #fff0c6;
+  --ground: #146048;
+  --ground-bg: #daf2e7;
+  --lin: #6742a5;
+  --lin-bg: #eee5fa;
+  --uart: #1b5a9b;
+  --uart-bg: #dfedff;
+  --quiet: #536174;
+  --quiet-bg: #edf0f4;
+  --edge: #b8c2ce;
+  --edge-strong: #8c98a8;
+  --panel: #ffffff;
+}
+
+.bench-guide .bench-intro {
+  font-size: 16.5px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 0 0 22px;
+}
+
+.bench-guide a:not(.cta-link) {
+  color: var(--uart);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(147, 202, 255, 0.45);
+}
+
+.bench-guide a:not(.cta-link):hover {
+  color: var(--text-strong);
+  text-decoration-color: var(--uart);
+}
+
+[data-theme="light"] .bench-guide a:not(.cta-link) {
+  text-decoration-color: rgba(27, 90, 155, 0.45);
+}
+
+.bench-jumps {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 34px;
+}
+
+.bench-guide .bench-jumps a {
+  border: 1px solid var(--edge);
+  background: var(--panel);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.bench-guide .bench-jumps a:hover,
+.bench-guide .bench-jumps a:focus-visible {
+  background: var(--quiet-bg);
+  border-color: var(--accent-border);
+  color: var(--text-strong);
+}
+
+.bench-section {
+  margin-block: 34px 48px;
+  scroll-margin-top: calc(var(--topbar-h) + 20px);
+}
+
+.bench-guide .section-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.bench-guide .section-heading h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 720;
+  letter-spacing: -0.02em;
+  color: var(--text-strong);
+}
+
+.step-number {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 750;
+  border: 1px solid var(--accent-border);
+  background: var(--accent-soft);
+  border-radius: 6px;
+  padding: 2px 7px;
+  color: var(--accent-hi);
+}
+
+.view-rule {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+  background: var(--quiet-bg);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--uart);
+  padding: 12px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.view-rule strong {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  color: var(--uart);
+}
+
+.pin-legend {
+  display: flex;
+  gap: 8px 18px;
+  flex-wrap: wrap;
+  margin: 16px 0 6px;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.pin-legend span {
+  display: inline-flex;
+  align-items: center;
+}
+
+.pin-legend span::before {
+  content: "";
+  display: inline-block;
+  background: currentColor;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  margin-right: 6px;
+}
+
+.bench-guide .legend-note {
+  font-size: 13px;
+  margin: 0 0 18px;
+  color: var(--muted);
+}
+
+.bench-guide .batt { color: var(--batt); }
+.bench-guide .acc { color: var(--acc); }
+.bench-guide .ground { color: var(--ground); }
+.bench-guide .lin { color: var(--lin); }
+.bench-guide .uart { color: var(--uart); }
+.bench-guide .unused { color: var(--quiet); }
+
+.connector-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 16px;
+}
+
+.connector-card {
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  padding: 18px;
+  background: var(--panel);
+  min-width: 0;
+}
+
+.bench-guide .connector-card h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 750;
+  color: var(--text-strong);
+}
+
+.bench-guide .connector-card header p {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.connector-view {
+  margin-top: 14px;
+}
+
+.latch {
+  display: block;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.wire-entry-icon {
+  width: 26px;
+  height: 21px;
+  vertical-align: -5px;
+  margin-right: 6px;
+  color: var(--uart);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.wire-entry-icon .entry-wires {
+  stroke-width: 2.3;
+}
+
+.latch::after {
+  content: "";
+  display: block;
+  width: 38px;
+  height: 7px;
+  border: 2px solid var(--edge-strong);
+  border-bottom: 0;
+  border-radius: 2px 2px 0 0;
+  margin: 4px auto 0;
+}
+
+.bench-guide table.pin-map {
+  display: table;
+  margin: 0;
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  border: 2px solid var(--edge-strong);
+  font-family: var(--mono);
+  font-size: 13.5px;
+  background: transparent;
+}
+
+.bench-guide table.pin-map td {
+  padding: 9px 0;
+  border: 1px solid var(--edge);
+  text-align: center;
+  font-weight: 750;
+  line-height: 1.1;
+  min-width: 0;
+}
+
+.pin-map .batt { background: var(--batt-bg); }
+.pin-map .acc { background: var(--acc-bg); }
+.pin-map .ground { background: var(--ground-bg); }
+.pin-map .lin { background: var(--lin-bg); }
+.pin-map .uart { background: var(--uart-bg); }
+.pin-map .unused { background: var(--quiet-bg); }
+
+.bench-guide .pin-map .key {
+  background: repeating-linear-gradient(
+    135deg,
+    var(--quiet-bg) 0,
+    var(--quiet-bg) 4px,
+    var(--edge) 4px,
+    var(--edge) 5px
+  );
+  color: var(--text);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.pin-connections {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 10px;
+  margin: 16px 0 0;
+}
+
+.pin-connections dt {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  font-weight: 750;
+}
+
+.bench-guide .pin-connections dd {
+  margin: 2px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+.bench-guide .card-note {
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.55;
+  margin: 14px 0 0;
+}
+
+.bench-guide .bench-section > p {
+  font-size: 14.5px;
+  color: var(--muted);
+  margin: 10px 0 14px;
+}
+
+.bench-guide .bench-section > p strong {
+  color: var(--text-strong);
+}
+
+.power-drawing {
+  padding: 14px 18px;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  background: var(--panel);
+}
+
+.power-drawing svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.power-drawing text {
+  fill: var(--text);
+  font-size: 19px;
+  font-family: var(--sans);
+}
+
+.power-drawing .rail-label {
+  fill: currentColor;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.power-drawing .small-label {
+  font-size: 17px;
+  fill: var(--muted);
+}
+
+.power-drawing .wire {
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 4;
+}
+
+.power-drawing .wire path {
+  fill: none;
+}
+
+.power-drawing .fuse {
+  fill: var(--panel);
+  stroke: var(--batt);
+  stroke-width: 3;
+}
+
+.short-notes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.bench-guide .short-notes p {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 14px 0 0;
+}
+
+.bench-guide .short-notes strong {
+  color: var(--text-strong);
+}
+
+.kit-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 16px;
+}
+
+.bench-guide table.kit-table {
+  display: table;
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  background: transparent;
+}
+
+.bench-guide .kit-table th,
+.bench-guide .kit-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  line-height: 1.5;
+}
+
+.bench-guide .kit-table th {
+  width: 30%;
+  padding-right: 12px;
+  font-weight: 650;
+  color: var(--text-strong);
+}
+
+.bench-guide .kit-table td {
+  color: var(--text);
+}
+
+.bench-guide .kit-table tr:last-child > * {
+  border-bottom: none;
+}
+
+.kit-table small {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.bench-guide .kit-options {
+  font-size: 13.5px;
+  color: var(--muted);
+  margin-top: 14px;
+}
+
+.bench-guide .kit-options strong {
+  color: var(--text-strong);
+}
+
+.cable-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.cable-card {
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  padding: 16px 18px;
+  background: var(--panel);
+  min-width: 0;
+}
+
+.bench-guide .cable-card h3,
+.bench-guide .network-route h3 {
+  margin: 0 0 10px;
+  font-size: 15.5px;
+  font-weight: 720;
+  color: var(--text-strong);
+}
+
+.cable-route {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--text-strong);
+}
+
+.cable-route b {
+  color: var(--uart);
+  font-size: 18px;
+}
+
+.bench-guide .cable-card p {
+  font-size: 13.5px;
+  line-height: 1.6;
+  margin: 12px 0 0;
+  color: var(--muted);
+}
+
+.wire-list {
+  margin: 0;
+  font-size: 13.5px;
+}
+
+.wire-list > div {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  padding-block: 3px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.wire-list > div:last-child {
+  border-bottom: none;
+}
+
+.wire-list dt {
+  color: var(--text-strong);
+  font-weight: 550;
+}
+
+.bench-guide .wire-list dd {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.network-route {
+  background: var(--quiet-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+  margin-top: 16px;
+}
+
+.bench-guide .network-route p {
+  font-size: 14px;
+  margin: 0 0 6px;
+  line-height: 1.7;
+  color: var(--text);
+}
+
+.bench-guide .network-route p:last-of-type {
+  margin-bottom: 4px;
+}
+
+.network-route b {
+  padding-inline: 4px;
+  color: var(--uart);
+}
+
+.network-route > span {
+  display: block;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.bench-guide details.bench-detail {
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  padding: 13px 16px;
+  margin: 16px 0 0;
+  font-size: 13.5px;
+  background: var(--panel);
+  color: var(--muted);
+}
+
+.bench-guide .bench-detail summary {
+  position: relative;
+  font-weight: 650;
+  color: var(--text-strong);
+  cursor: pointer;
+  margin: 0;
+  padding: 0 24px 0 0;
+  list-style: none;
+}
+
+.bench-guide .bench-detail summary::-webkit-details-marker {
+  display: none;
+}
+
+.bench-guide .bench-detail summary::after {
+  content: "+";
+  position: absolute;
+  right: 0;
+  top: -1px;
+  font-family: var(--mono);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--accent-hi);
+}
+
+.bench-guide .bench-detail[open] summary::after {
+  content: "\2212";
+}
+
+.bench-guide .bench-detail[open] summary {
+  margin-bottom: 10px;
+}
+
+.bench-guide .bench-detail ul {
+  margin: 8px 0 2px;
+  padding-left: 20px;
+}
+
+.bench-guide .bench-detail li {
+  margin-bottom: 6px;
+  line-height: 1.58;
+}
+
+.bench-guide .bench-detail li strong,
+.bench-guide .bench-detail p strong {
+  color: var(--text-strong);
+}
+
+.bench-guide .bench-detail p {
+  margin: 10px 0 0;
+  line-height: 1.6;
+}
+
+.bench-guide .bench-detail pre {
+  margin: 10px 0;
+}
+
+.bench-guide ol.boot-steps {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 18px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  counter-reset: boots;
+}
+
+.bench-guide .boot-steps li {
+  margin: 0;
+  border-top: 3px solid var(--uart);
+  padding-top: 10px;
+  font-size: 14px;
+  color: var(--text-strong);
+}
+
+.boot-steps li strong::before {
+  counter-increment: boots;
+  content: counter(boots) ". ";
+  font-family: var(--mono);
+  color: var(--uart);
+}
+
+.boot-steps span {
+  display: block;
+  font-size: 13px;
+  line-height: 1.55;
+  margin-top: 5px;
+  color: var(--muted);
+}
+
+.bench-next-row {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 18px;
+}
+
+.bench-next-row .next-link {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.bench-sources {
+  margin-bottom: 12px !important;
+}
+
+@media (max-width: 780px) {
+  .bench-wrap {
+    padding: 28px 18px 60px;
+  }
+  .connector-grid,
+  .cable-grid,
+  .short-notes,
+  .kit-grid {
+    grid-template-columns: 1fr;
+  }
+  .bench-guide table.pin-map {
+    font-size: 12px;
+  }
+  .bench-guide .connector-card {
+    padding: 14px;
+  }
+  .bench-guide ol.boot-steps {
+    grid-template-columns: 1fr 1fr;
+  }
+  .power-drawing {
+    padding: 10px 6px;
+    overflow-x: auto;
+  }
+  .power-drawing svg {
+    min-width: 560px;
+  }
+  .view-rule {
+    gap: 6px;
+  }
+  .bench-jumps {
+    margin-bottom: 24px;
+  }
+}
+
+@media print {
+  .bench-jumps,
+  .bench-crumb {
+    display: none !important;
+  }
+  .bench-wrap {
+    max-width: none;
+    padding: 0;
+  }
+  .bench-guide {
+    --batt: #a91d31;
+    --batt-bg: #fce4e8;
+    --acc: #835400;
+    --acc-bg: #fff0c6;
+    --ground: #146048;
+    --ground-bg: #daf2e7;
+    --lin: #6742a5;
+    --lin-bg: #eee5fa;
+    --uart: #1b5a9b;
+    --uart-bg: #dfedff;
+    --quiet: #536174;
+    --quiet-bg: #edf0f4;
+    --edge: #9ba3ad;
+    --edge-strong: #6e7785;
+    --panel: #ffffff;
+    color: #17202a;
+  }
+  .connector-card,
+  .power-drawing,
+  .cable-card,
+  .network-route {
+    break-inside: avoid;
+  }
+  .connector-grid {
+    grid-template-columns: 1.2fr 1fr;
+  }
+  .bench-guide .bench-section {
+    margin-block: 16px;
+  }
+}

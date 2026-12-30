@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wire a Mazda Bench &middot; OpenMZD Docs</title>
+  <meta name="description" content="Hardware wiring guide for a silent 2014-2016 Mazda3 Gen-1 CMU development bench: OEM parts, wire-entry connector pin maps, fused 12 V and ACC relay power, UART, and first boot.">
+  <link rel="icon" type="image/svg+xml" href="../assets/openmzd-monogram.svg">
+  <script>try{if(localStorage.getItem('openmzd-theme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(_){}</script>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="bench.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../">
+        <img class="brand-icon" src="../assets/openmzd-monogram.svg" alt="" width="30" height="30">
+        <span class="brand-title">OpenMZD</span>
+        <span class="brand-sub">Docs</span>
+      </a>
+
+      <nav class="nav-pills" aria-label="Primary documentation">
+        <a class="nav-pill" href="../">Overview</a>
+        <a class="nav-pill active" href="./" aria-current="page">Bench Setup</a>
+      </nav>
+
+      <div class="topbar-meta">
+        <a href="https://github.com/orgs/OpenMZD/discussions" target="_blank" rel="noopener">Discussions</a>
+        <a href="https://github.com/OpenMZD" target="_blank" rel="noopener">GitHub</a>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to light theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
+          </svg>
+          <span class="theme-label">Light</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="page-main">
+    <div class="bench-wrap">
+      <div class="bench-crumb"><a href="../">&larr; OpenMZD Docs</a> / Bench CMU Setup</div>
+
+      <h1>Wire a Mazda bench</h1>
+
+      <div class="bench-guide">
+        <p class="bench-intro">2014&ndash;2016 Mazda3 &middot; CMU, screen, commander and USB hub.<br>A silent development bench needs no TAU, amplifier or speakers.</p>
+
+        <nav class="bench-jumps" aria-label="Wiring guide sections">
+          <a href="#equipment">Equipment</a>
+          <a href="#pin-maps">Pin maps</a>
+          <a href="#power">Power</a>
+          <a href="#cables">Cables &amp; USB</a>
+          <a href="#first-boot">First boot</a>
+        </nav>
+
+        <section id="equipment" class="bench-section">
+          <div class="section-heading"><h2>What you'll need</h2></div>
+          <div class="kit-grid">
+            <section class="cable-card">
+              <h3>Mazda hardware &middot; one of each</h3>
+              <table class="kit-table" aria-label="Mazda parts and example part numbers">
+                <tbody>
+                  <tr><th scope="row">CMU</th><td><a href="https://static.nhtsa.gov/odi/tsbs/2018/MC-10134704-9999.pdf" target="_blank" rel="noopener">BHP1-66-9C0N</a><small>2014&ndash;2016 Japan-built Mazda3, NA example</small></td></tr>
+                  <tr><th scope="row">Display</th><td><a href="https://static.nhtsa.gov/odi/tsbs/2019/MC-10160602-0001.pdf" target="_blank" rel="noopener">BHP1-61-1J0E</a></td></tr>
+                  <tr><th scope="row">Commander</th><td><a href="https://www.mazdapartsnow.com/genuine/mazda~control-switch~bhn166cm0d" target="_blank" rel="noopener">BHN1-66-CM0D</a></td></tr>
+                  <tr><th scope="row">Stock USB hub</th><td><a href="https://mazda.oempartsonline.com/oem-parts/mazda-auxiliary-jack-bhp1669u0b" target="_blank" rel="noopener">BHP1-66-9U0B</a></td></tr>
+                  <tr><th scope="row">Plugs &amp; cables</th><td>Matching power plugs with wire tails, shielded display cable and hub data cable</td></tr>
+                </tbody>
+              </table>
+              <p>Ask the donor-parts seller to include the plugs and cables. These are sourcing examples; match connector shapes and check the CMU's firmware separately.</p>
+            </section>
+
+            <section class="cable-card">
+              <h3>Power, computer &amp; tools</h3>
+              <table class="kit-table" aria-label="Bench equipment">
+                <tbody>
+                  <tr><th scope="row">12 V supply</th><td><a href="https://www.fnirsi.com/products/dps-150" target="_blank" rel="noopener">FNIRSI DPS-150</a> + suitable input power source</td></tr>
+                  <tr><th scope="row">USB UART</th><td><a href="https://www.sparkfun.com/sparkfun-ftdi-basic-breakout-3-3v.html" target="_blank" rel="noopener">SparkFun FTDI Basic 3.3 V &middot; DEV-09873</a> + Mini-B data cable</td></tr>
+                  <tr><th scope="row">ACC control</th><td>Manual switch, or <a href="https://robiz.net/en-gb/rmt/lcus1channeltypec" target="_blank" rel="noopener">USB-C LCUS-1 relay</a> + data cable</td></tr>
+                  <tr><th scope="row">Wiring tools</th><td>Inline fuse/holder, wire, insulated connectors, crimper, multimeter and optional terminal-release / depinning tool set</td></tr>
+                  <tr><th scope="row">Computer</th><td>Linux or macOS; USB ports for UART and optional power controls</td></tr>
+                </tbody>
+              </table>
+              <p>Use only UART TX, RX and GND. Keep the SparkFun board at 3.3 V; its power and handshake pins stay disconnected.</p>
+            </section>
+          </div>
+
+          <p class="kit-options"><strong>Optional:</strong> USB Ethernet adapter + network cable; camera for recordings; Micro-USB data cable for DPS150 control.</p>
+
+          <details class="bench-detail">
+            <summary>CarPlay hub instead of the stock hub</summary>
+            <p>OEM references: <a href="https://www.mazdaswag.com/oem-parts/mazda-genuine-oem-mazda-android-apple-car-play-auxiliary-unit-c922-v6-605a-required-for-installation-tk78669u0e" target="_blank" rel="noopener">TK78-66-9U0E hub</a> (replaces C/D revisions) and <a href="https://www.mazdapartsfactor.com/oem-parts/mazda-smartphone-screen-mirroring-kit-c922v6605a" target="_blank" rel="noopener">C922-V6-605A cable kit</a>. Aftermarket kits often use these reference numbers; that does not make them OEM.</p>
+            <p>Upgrade to compatible stock firmware <strong>before</strong> connecting the retrofit hub. A v74 bench has demonstrated wired CarPlay, USB storage and Ethernet through a compatible retrofit hub; this does not qualify every aftermarket kit. For wireless CarPlay under <a href="https://github.com/OpenMZD/greenlight" target="_blank" rel="noopener">Greenlight OS</a> and <a href="https://github.com/OpenMZD/cprxd" target="_blank" rel="noopener"><code>cprxd</code></a>, the stock USB hub works directly with no retrofit hub required.</p>
+          </details>
+        </section>
+
+        <section id="pin-maps" class="bench-section">
+          <div class="section-heading"><span class="step-number">01</span><h2>Find the pins</h2></div>
+          <div class="view-rule"><strong>WIRE-ENTRY VIEW ONLY</strong><span>Look at the back of the loose harness plug, where the wires enter. Hold the latch up.</span></div>
+          <div class="pin-legend" aria-label="Pin color legend">
+            <span class="batt">B+ &middot; constant 12 V</span>
+            <span class="acc">ACC &middot; switched 12 V</span>
+            <span class="ground">GND &middot; common return</span>
+            <span class="lin">LIN &middot; commander</span>
+            <span class="uart">UART &middot; serial</span>
+            <span class="unused">Unused</span>
+          </div>
+          <p class="legend-note">Colors identify signals, not wire insulation. Match the plug's keys and terminal labels.</p>
+
+          <div class="connector-grid">
+            <section class="connector-card">
+              <header><h3>CMU</h3><p>Blue 18-way &middot; connector 2</p></header>
+              <div class="connector-view">
+                <span class="latch"><svg class="wire-entry-icon" viewBox="0 0 48 38" aria-hidden="true" focusable="false"><rect x="7" y="4" width="34" height="21" rx="3"/><path d="M19 4V1h10v3"/><circle cx="15" cy="14" r="2"/><circle cx="24" cy="14" r="2"/><circle cx="33" cy="14" r="2"/><path class="entry-wires" d="M15 14v10c0 6-5 7-8 11M24 14v21M33 14v10c0 6 5 7 8 11"/></svg>WIRE ENTRY &middot; LATCH UP &uarr;</span>
+                <table class="pin-map" aria-label="CMU: wire-entry side, latch up">
+                  <tbody>
+                    <tr><td class="pin uart">2S</td><td class="pin acc">2Q</td><td class="pin unused">2O</td><td class="pin unused">2M</td><td class="pin lin">2K</td><td class="pin unused">2I</td><td class="pin unused">2G</td><td class="pin unused">2E</td><td class="pin ground">2C</td><td class="pin unused">2A</td></tr>
+                    <tr><td class="pin uart">2T</td><td class="pin batt">2R</td><td class="pin unused">2P</td><td class="pin key">key</td><td class="pin ground">2L</td><td class="pin unused">2J</td><td class="pin key">key</td><td class="pin unused">2F</td><td class="pin ground">2D</td><td class="pin unused">2B</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <dl class="pin-connections">
+                <div><dt class="batt">B+</dt><dd>2R</dd></div>
+                <div><dt class="acc">ACC</dt><dd>2Q</dd></div>
+                <div><dt class="ground">GND</dt><dd>2C &middot; 2D &middot; 2L</dd></div>
+                <div><dt class="lin">LIN</dt><dd>2K &rarr; commander E</dd></div>
+                <div><dt class="uart">UART TX</dt><dd>2S &rarr; adapter RX</dd></div>
+                <div><dt class="uart">UART RX</dt><dd>2T &larr; adapter TX</dd></div>
+              </dl>
+              <p class="card-note">Hatched gaps are keys, not terminals. Leave other wires isolated.</p>
+            </section>
+
+            <section class="connector-card">
+              <header><h3>USB hub</h3><p>Large 12-way &middot; power / AUX plug</p></header>
+              <div class="connector-view">
+                <span class="latch"><svg class="wire-entry-icon" viewBox="0 0 48 38" aria-hidden="true" focusable="false"><rect x="7" y="4" width="34" height="21" rx="3"/><path d="M19 4V1h10v3"/><circle cx="15" cy="14" r="2"/><circle cx="24" cy="14" r="2"/><circle cx="33" cy="14" r="2"/><path class="entry-wires" d="M15 14v10c0 6-5 7-8 11M24 14v21M33 14v10c0 6 5 7 8 11"/></svg>WIRE ENTRY &middot; LATCH UP &uarr;</span>
+                <table class="pin-map" aria-label="USB hub: wire-entry side, latch up">
+                  <tbody>
+                    <tr><td class="pin acc">1K</td><td class="pin unused">1I</td><td class="pin unused">1G</td><td class="pin unused">1E</td><td class="pin unused">1C</td><td class="pin ground">1A</td></tr>
+                    <tr><td class="pin batt">1L</td><td class="pin unused">1J</td><td class="pin unused">1H</td><td class="pin unused">1F</td><td class="pin unused">1D</td><td class="pin unused">1B</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <dl class="pin-connections">
+                <div><dt class="batt">B+</dt><dd>1L</dd></div>
+                <div><dt class="acc">ACC</dt><dd>1K</dd></div>
+                <div><dt class="ground">GND</dt><dd>1A</dd></div>
+              </dl>
+              <p class="card-note">1J is the legacy iPod-video signal ground, not the hub power ground. Leave it and the other gray pins disconnected for this USB-only bench. Keep the matching pigtail; do not add contacts to factory-empty cavities.</p>
+            </section>
+
+            <section class="connector-card">
+              <header><h3>Commander</h3><p>8-way &middot; rotary controller</p></header>
+              <div class="connector-view">
+                <span class="latch"><svg class="wire-entry-icon" viewBox="0 0 48 38" aria-hidden="true" focusable="false"><rect x="7" y="4" width="34" height="21" rx="3"/><path d="M19 4V1h10v3"/><circle cx="15" cy="14" r="2"/><circle cx="24" cy="14" r="2"/><circle cx="33" cy="14" r="2"/><path class="entry-wires" d="M15 14v10c0 6-5 7-8 11M24 14v21M33 14v10c0 6 5 7 8 11"/></svg>WIRE ENTRY &middot; LATCH UP &uarr;</span>
+                <table class="pin-map" aria-label="Commander: wire-entry side, latch up">
+                  <tbody>
+                    <tr><td class="pin ground">G</td><td class="pin lin">E</td><td class="pin unused">C</td><td class="pin acc">A</td></tr>
+                    <tr><td class="pin unused">H</td><td class="pin unused">F</td><td class="pin unused">D</td><td class="pin unused">B</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <dl class="pin-connections">
+                <div><dt class="acc">ACC</dt><dd>A</dd></div>
+                <div><dt class="ground">GND</dt><dd>G</dd></div>
+                <div><dt class="lin">LIN</dt><dd>E &rarr; CMU 2K</dd></div>
+              </dl>
+              <p class="card-note">One LIN wire carries the controls. B and H are unused lighting connections.</p>
+            </section>
+
+            <section class="connector-card">
+              <header><h3>Display</h3><p>8-way &middot; power plug at the screen</p></header>
+              <div class="connector-view">
+                <span class="latch"><svg class="wire-entry-icon" viewBox="0 0 48 38" aria-hidden="true" focusable="false"><rect x="7" y="4" width="34" height="21" rx="3"/><path d="M19 4V1h10v3"/><circle cx="15" cy="14" r="2"/><circle cx="24" cy="14" r="2"/><circle cx="33" cy="14" r="2"/><path class="entry-wires" d="M15 14v10c0 6-5 7-8 11M24 14v21M33 14v10c0 6 5 7 8 11"/></svg>WIRE ENTRY &middot; LATCH UP &uarr;</span>
+                <table class="pin-map" aria-label="Display: wire-entry side, latch up">
+                  <tbody>
+                    <tr><td class="pin acc">1G</td><td class="pin unused">1E</td><td class="pin unused">1C</td><td class="pin unused">1A</td></tr>
+                    <tr><td class="pin batt">1H</td><td class="pin unused">1F</td><td class="pin unused">1D</td><td class="pin ground">1B</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <dl class="pin-connections">
+                <div><dt class="batt">B+</dt><dd>1H</dd></div>
+                <div><dt class="acc">ACC</dt><dd>1G</dd></div>
+                <div><dt class="ground">GND</dt><dd>1B</dd></div>
+              </dl>
+              <p class="card-note">This is the screen's 8-way plug, not a 4-way inline adapter. Keep its data cable intact.</p>
+            </section>
+          </div>
+        </section>
+
+        <section id="power" class="bench-section">
+          <div class="section-heading"><span class="step-number">02</span><h2>Wire three power rails</h2></div>
+          <p>Join each pin above to its matching rail. All grounds share the supply's negative terminal.</p>
+
+          <div class="power-drawing">
+            <svg viewBox="0 0 1000 230" role="img" aria-labelledby="power-title power-desc">
+              <title id="power-title">Bench power: fused B+, switched ACC and common ground</title>
+              <desc id="power-desc">Supply positive passes through a fuse to the B+ rail. A branch after the fuse passes through a manual ACC switch or the COM and NO contacts of a USB relay. Supply negative connects directly to the common ground rail.</desc>
+              <g class="wire batt"><path d="M90 52 H205 M275 52 H944"/><circle cx="90" cy="52" r="5"/><circle cx="370" cy="52" r="5"/></g>
+              <rect x="205" y="36" width="70" height="32" rx="3" class="fuse"/>
+              <text x="240" y="24" text-anchor="middle">Fuse</text><text x="32" y="57">+</text>
+              <text x="405" y="40" class="rail-label batt">B+ &middot; stays powered</text>
+              <g class="wire acc"><path d="M370 52 V128 H494 M556 128 H944"/><circle cx="494" cy="128" r="4"/><circle cx="556" cy="128" r="4"/><path d="M494 128 L548 99"/></g>
+              <text x="525" y="163" text-anchor="middle">ACC switch / relay</text><text x="622" y="116" class="rail-label acc">ACC &middot; on / off</text>
+              <g class="wire ground"><path d="M90 203 H944"/><circle cx="90" cy="203" r="5"/></g>
+              <text x="32" y="208">&minus;</text><text x="405" y="192" class="rail-label ground">GND &middot; common return</text>
+              <text x="32" y="104" class="small-label">12 V DC</text><text x="32" y="125" class="small-label">supply</text>
+            </svg>
+          </div>
+
+          <div class="network-route relay-note">
+            <h3>Computer-controlled ACC</h3>
+            <p>For automated testing, use a USB serial relay such as a <a href="https://ae01.alicdn.com/kf/S61b00d8484144b179c33e457e19f6f16l.pdf" target="_blank" rel="noopener">USB-C LCUS-1</a> in the switch position above.</p>
+            <p><strong>Fused B+ &rarr; COM</strong> &middot; <strong>NO &rarr; ACC rail</strong> &middot; <strong>NC &rarr; leave unused</strong><br>Computer USB &rarr; relay USB-C for power and control.</p>
+            <span>Follow the board's terminal labels; COM carries +12 V here, not ground. The relay switches ACC while B+ stays on. Bench testing verified ACC OFF and ON through this relay. Verify your relay&rsquo;s default state at USB power-up before unattended use.</span>
+          </div>
+
+          <div class="short-notes">
+            <p><strong>Before connecting:</strong> power off; verify nominal 12 V with modules disconnected; fit an inline fuse sized for the harness.</p>
+            <p><strong>Normal shutdown:</strong> ACC off first, with B+ retained. Turning the supply output off is a full power cut.</p>
+          </div>
+        </section>
+
+        <section id="cables" class="bench-section">
+          <div class="section-heading"><span class="step-number">03</span><h2>Connect the cables</h2></div>
+          <div class="cable-grid">
+            <section class="cable-card">
+              <h3>Screen</h3>
+              <div class="cable-route"><span>CMU</span><b>&harr;</b><span>Display</span></div>
+              <p>Use the matching shielded display cable. The screen also needs its power plug from the pin map above.</p>
+            </section>
+
+            <section class="cable-card">
+              <h3>UART &middot; 3.3 V TTL</h3>
+              <dl class="wire-list">
+                <div><dt>CMU 2S &middot; TX</dt><dd>&rarr; Adapter RX</dd></div>
+                <div><dt>CMU 2T &middot; RX</dt><dd>&larr; Adapter TX</dd></div>
+                <div><dt>Common ground</dt><dd>&harr; Adapter GND</dd></div>
+              </dl>
+              <p>Adapter USB &rarr; computer. Leave VCC, RTS, CTS and DTR disconnected.</p>
+            </section>
+
+            <section class="cable-card">
+              <h3>CarPlay retrofit hub</h3>
+              <dl class="wire-list">
+                <div><dt>CMU gray/green end</dt><dd>&harr; Hub black socket</dd></div>
+                <div><dt>CMU gray/blue end</dt><dd>&harr; Hub brown socket</dd></div>
+              </dl>
+              <p>Keep both supplied keyed cables and the large power plug. Colors refer to cable-end housings.</p>
+            </section>
+
+            <section class="cable-card">
+              <h3>DPS150 USB control</h3>
+              <div class="cable-route"><span>Computer USB</span><b>&harr;</b><span>DPS150 Micro-USB</span></div>
+              <p>Use a data cable. This control connection is separate from the supply's USB-C/DC power input and its +/&minus; outputs.</p>
+            </section>
+          </div>
+
+          <div class="network-route">
+            <h3>Optional Ethernet</h3>
+            <p>Hub's front USB data port <b>&rarr;</b> USB Ethernet adapter <b>&rarr;</b> router / switch <b>&rarr;</b> computer</p>
+            <span>Adapter driver support and SSH access must be checked separately.</span>
+          </div>
+
+          <details class="bench-detail">
+            <summary>Stock USB hub, firmware and supply notes</summary>
+            <ul>
+              <li><strong>Stock hub:</strong> use its original keyed USB cable instead of the two retrofit cables. Keep the power plug.</li>
+              <li><strong>CarPlay hub:</strong> requires compatible stock CMU firmware before installation. A v74 bench has exercised wired CarPlay and Ethernet SSH. Physical input, audio and broader projection reliability remain separate qualification work.</li>
+              <li><strong>DPS150 input:</strong> it is step-down only. Use a supported PD/QC or DC source above 12 V; an ordinary 5 V USB supply is insufficient. Use one power input at a time.</li>
+              <li><strong>Verified voltage setting:</strong> once your DPS150 nominal 12 V output is verified, leave it unchanged and use the relay or switch to cycle ACC while the supply keeps B+ on.</li>
+            </ul>
+          </details>
+        </section>
+
+        <section id="first-boot" class="bench-section">
+          <div class="section-heading"><span class="step-number">04</span><h2>First boot</h2></div>
+          <ol class="boot-steps">
+            <li><strong>Open UART</strong><span>115200 baud &middot; 8N1<br>No flow control &middot; RTS/DTR off</span></li>
+            <li><strong>Enable B+</strong><span>Supply output on.<br>Start with ACC off.</span></li>
+            <li><strong>Switch ACC on</strong><span>Watch the serial log<br>and the display.</span></li>
+            <li><strong>Wait for startup</strong><span>Don't type during<br>the bootloader countdown.</span></li>
+          </ol>
+
+          <details class="bench-detail">
+            <summary>Show the serial-terminal commands</summary>
+            <p>With Python <code>pyserial</code> installed (<code>pip install pyserial</code>), list connected serial adapters and open the CMU console:</p>
+            <pre><code>python3 -m serial.tools.list_ports -v
+python3 -m serial.tools.miniterm --rts 0 --dtr 0 --eol CR UART_PORT 115200</code></pre>
+            <p>Replace <code>UART_PORT</code> with your adapter device path (for example <code>/dev/ttyUSB0</code> on Linux or <code>/dev/cu.usbserial-*</code> on macOS). Exit with <strong>Ctrl+]</strong> before handing the port to another tool; only one program can own the serial port at a time.</p>
+          </details>
+
+          <p><strong>Serial console &amp; firmware access:</strong> Read-only UART receive works immediately without logging in. Stock Mazda Connect firmware prints boot logs and a serial login prompt, though factory console access varies by firmware revision (v70+ restricts stock serial login). Booting or testing OpenMZD images from USB does not require stock UART credentials.</p>
+          <p><strong>Testing OpenMZD on your bench:</strong> Once the display powers on cleanly, prepare a FAT32 Live-USB drive using <a href="https://openmzd.github.io/mzd-kit/" target="_blank" rel="noopener"><code>mzd-kit</code></a> or try <a href="https://github.com/OpenMZD/greenlight" target="_blank" rel="noopener">Greenlight OS</a> with zero permanent writes to internal storage. Under <code>mzd-kit</code> and Greenlight, full kernel/userspace serial logs and optional USB-Ethernet SSH are available for rapid bench iteration.</p>
+
+          <div class="bench-next-row">
+            <p class="next-link">Once it boots: <a href="https://openmzd.github.io/mzd-kit/" target="_blank" rel="noopener">Explore the mzd-kit onboarding &amp; Live-USB guide &rarr;</a></p>
+            <a class="cta-link" href="../">&larr; Back to OpenMZD Overview</a>
+          </div>
+        </section>
+
+        <details class="bench-detail bench-sources">
+          <summary>Sources &amp; connector reference notes</summary>
+          <p>Wire-entry orientation follows <a href="https://mazda3.neocities.org/esicont/srvc/html/id000000800400" target="_blank" rel="noopener">Mazda's harness-side viewing convention</a>. These are terminal maps, not scale drawings. Leave unused wires individually insulated; depinning is unnecessary.</p>
+          <ul>
+            <li><a href="https://mazda3.neocities.org/esicont/srvc/html/id0902n7103100" target="_blank" rel="noopener">CMU / commander / LIN</a> &middot; <a href="https://mazda3.neocities.org/esicont/srvc/html/id0902n7103400" target="_blank" rel="noopener">Display power</a> &middot; <a href="https://mazda3.neocities.org/esicont/srvc/html/id0902n7103500" target="_blank" rel="noopener">Display data</a> &middot; <a href="https://mazda3.neocities.org/esicont/srvc/html/id0902n7106800" target="_blank" rel="noopener">CMU ACC</a></li>
+            <li><a href="https://www.scribd.com/document/796872875/New-Model-Mazda3-Bm" target="_blank" rel="noopener">Mazda3 TN-M3-1311 terminal tables</a>, sections 09-33, 09-83, 09-89 and 09-93.</li>
+            <li><a href="https://www.mx5manual.com/assets/service_manuals/en_us/2016/MX5/pdf/0920_2b.pdf" target="_blank" rel="noopener">Hub connector 0920-206A</a>, PDF pages 1&ndash;2: 1A is chassis ground; 1J runs to CMU 1L, the <a href="https://github.com/silverchris/mazda-cmu-documentation/blob/gh-pages/hardware.md#audio-connector" target="_blank" rel="noopener">iPod-video signal ground</a>. Shared connector cross-check from Mazda's 2016 MX-5 manual. Aftermarket internal wiring remains unverified.</li>
+            <li><a href="https://mazdaparts.org/content/MAZDA3SCREENMIRRORC922V6605.pdf" target="_blank" rel="noopener">Mazda C922 V6 605 retrofit instructions</a>, Common-4: cable routing. <a href="https://mazda3.neocities.org/esicont/srvc/html/id0902n7105300" target="_blank" rel="noopener">Stock USB data</a> &middot; <a href="https://mazda3.neocities.org/esicont/srvc/html/id0902n7105100" target="_blank" rel="noopener">Stock USB power</a>.</li>
+            <li><a href="https://github.com/silverchris/mazda-cmu-documentation/blob/gh-pages/hardware.md#connectors" target="_blank" rel="noopener">UART terminal functions</a>, also established on our bench; <a href="https://ftdichip.com/wp-content/uploads/2020/08/DS_FT232R.pdf" target="_blank" rel="noopener">FTDI I/O levels</a>.</li>
+            <li><a href="https://www.100y.com.tw/pdf_file/57-LCUS-1.pdf" target="_blank" rel="noopener">LC Technology LCUS-1 manual</a>: isolated relay contacts and USB serial control. The linked <a href="https://ae01.alicdn.com/kf/S61b00d8484144b179c33e457e19f6f16l.pdf" target="_blank" rel="noopener">USB-C product sheet</a> describes a CH340 variant; use the actual board labels.</li>
+            <li>FNIRSI: <a href="https://www.fnirsi.com/pages/software-downloads" target="_blank" rel="noopener">DPS150 USB control</a> &middot; <a href="https://www.fnirsi.com/products/dps-150" target="_blank" rel="noopener">power inputs and step-down requirement</a>.</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span class="footer-brand">
+        <img src="../assets/openmzd-monogram.svg" alt="" width="20" height="20">
+        <span>OpenMZD &middot; GNU GPL-3.0-or-later</span>
+      </span>
+      <div class="footer-links">
+        <a href="../">Overview</a>
+        <a href="https://github.com/OpenMZD" target="_blank" rel="noopener">GitHub Org</a>
+        <a href="https://github.com/orgs/OpenMZD/discussions" target="_blank" rel="noopener">Discussions</a>
+        <a href="https://github.com/OpenMZD/docs" target="_blank" rel="noopener">Edit Docs</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/theme.js"></script>
+</body>
+</html>

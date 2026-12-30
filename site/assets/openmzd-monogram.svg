@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="OpenMZD Open Monogram logo">
+  <rect width="512" height="512" fill="#0E1116"/>
+  <!-- Open O ring with precision right-side aperture -->
+  <path d="M 416 174 A 180 180 0 1 0 416 338" fill="none" stroke="#F4F4F5" stroke-width="34" stroke-linecap="round"/>
+  <!-- Strict geometric architectural M centered with generous inner breathing room -->
+  <path d="M 176 326 V 188 L 256 268 L 336 188 V 326" fill="none" stroke="#F4F4F5" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Vermilion dot anchored cleanly in the open ring gap -->
+  <circle cx="436" cy="256" r="24" fill="#E53935"/>
+</svg>
