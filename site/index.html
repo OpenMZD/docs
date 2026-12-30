@@ -4,8 +4,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>OpenMZD Docs: Architecture &amp; Hardware Bench Guides</title>
-  <meta name="description" content="OpenMZD organization documentation, repository architecture blueprint, and Gen-1 Mazda Connect hardware bench setup guide.">
+  <title>OpenMZD Docs</title>
+  <meta name="description" content="Open-source Linux platform, infotainment OS, and hardware docs for Gen-1 Mazda Connect.">
   <link rel="icon" type="image/svg+xml" href="assets/openmzd-monogram.svg">
   <script>try{if(localStorage.getItem('openmzd-theme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(_){}</script>
   <link rel="stylesheet" href="assets/style.css">
@@ -44,223 +44,59 @@
   </header>
 
   <main id="main-content" class="page-main">
-    <div class="wrap">
-      <section class="hero" id="overview">
-        <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>OpenMZD Organization Documentation</span>
-        <h1>Open-source software for Gen-1 Mazda Connect.</h1>
-        <p class="hero-sub">
-          A modular, clean-room Linux platform, hardware SDK, pure-Rust infotainment OS, and standalone phone projection stack built for Gen-1 Mazda Connect hardware and Linux automotive systems.
-        </p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="bench-setup/">Bench CMU Setup Guide &rarr;</a>
-          <a class="btn btn-secondary" href="#repositories">Repository Family</a>
-          <a class="btn btn-secondary" href="https://github.com/orgs/OpenMZD/discussions" target="_blank" rel="noopener">Community Discussions &nearr;</a>
+    <div class="ov-wrap">
+      <section class="ov-intro">
+        <div class="ov-lockup">
+          <img class="ov-mark" src="assets/openmzd-monogram.svg" alt="" width="44" height="44">
+          <h1>OpenMZD</h1>
+        </div>
+        <p class="ov-lead">Open-source Linux platform, infotainment OS, and hardware docs for Gen-1 Mazda Connect.</p>
+      </section>
+
+      <section class="ov-section" aria-labelledby="repos-heading">
+        <h2 id="repos-heading" class="ov-heading">Repositories</h2>
+        <div class="ov-repo-list">
+          <a class="ov-repo-row" href="https://github.com/OpenMZD/mzd-kit" target="_blank" rel="noopener">
+            <span class="ov-repo-name">mzd-kit</span>
+            <span class="ov-repo-desc">Linux BSP, zero-brick dual-boot, hardware API, SDK, and desktop simulator.</span>
+            <span class="ov-arrow" aria-hidden="true">&nearr;</span>
+          </a>
+          <a class="ov-repo-row" href="https://github.com/OpenMZD/greenlight" target="_blank" rel="noopener">
+            <span class="ov-repo-name">greenlight</span>
+            <span class="ov-repo-desc">Flagship pure-Rust infotainment OS with wireless CarPlay and native audio.</span>
+            <span class="ov-arrow" aria-hidden="true">&nearr;</span>
+          </a>
+          <a class="ov-repo-row" href="https://github.com/OpenMZD/cprxd" target="_blank" rel="noopener">
+            <span class="ov-repo-name">cprxd</span>
+            <span class="ov-repo-desc">Standalone, head-unit-agnostic Wireless CarPlay receiver daemon in Rust.</span>
+            <span class="ov-arrow" aria-hidden="true">&nearr;</span>
+          </a>
+          <a class="ov-repo-row" href="https://github.com/OpenMZD/aarxd" target="_blank" rel="noopener">
+            <span class="ov-repo-name">aarxd</span>
+            <span class="ov-repo-desc">Architecture RFC and blueprint for a standalone Android Auto receiver daemon.</span>
+            <span class="ov-arrow" aria-hidden="true">&nearr;</span>
+          </a>
         </div>
       </section>
 
-      <section class="section" id="architecture">
-        <div class="section-head">
-          <span class="section-kicker">Architecture Blueprint</span>
-          <h2>How the OpenMZD stack fits together</h2>
-          <p class="section-lead">
-            Hardware plumbing, infotainment UI, and phone projection protocols live in cleanly separated repositories connected over explicit IPC boundaries.
-          </p>
-        </div>
+      <section class="ov-section" aria-labelledby="guides-heading">
+        <h2 id="guides-heading" class="ov-heading">Guides &amp; Community</h2>
+        <div class="ov-guide-grid">
+          <a class="ov-card ov-card-featured" href="bench-setup/">
+            <span class="ov-card-head">
+              <span class="ov-card-title">Wire a Mazda bench</span>
+              <span class="ov-arrow" aria-hidden="true">&rarr;</span>
+            </span>
+            <p class="ov-card-desc">Donor parts, wire-entry pin maps, fused 12 V / ACC power, UART, and first boot for a silent 2014&ndash;2016 Mazda3 test bench.</p>
+          </a>
 
-        <div class="arch-card" role="region" aria-label="OpenMZD layered architecture diagram">
-          <div class="arch-row-split">
-            <div class="arch-slab highlight">
-              <span class="arch-tier">Layer 2 &middot; Infotainment OS</span>
-              <div class="arch-title"><a href="https://github.com/OpenMZD/greenlight" target="_blank" rel="noopener">OpenMZD/greenlight</a> &amp; Custom Guests</div>
-              <p class="arch-desc">Flagship pure-Rust infotainment OS, or any custom OS written in Rust, C, or C++ talking strictly to normalized hardware interfaces.</p>
-            </div>
-            <div class="arch-slab">
-              <span class="arch-tier">Optional Projection Sidecars</span>
-              <div class="arch-title"><a href="https://github.com/OpenMZD/cprxd" target="_blank" rel="noopener">cprxd</a> &amp; <a href="https://github.com/OpenMZD/aarxd" target="_blank" rel="noopener">aarxd</a> (RFC)</div>
-              <p class="arch-desc">Head-unit-agnostic CarPlay and planned Android Auto receiver daemons isolated in their own runtime namespaces with zero Mazda dependencies.</p>
-            </div>
-          </div>
-
-          <div class="arch-bridge" aria-hidden="true">
-            <span class="arch-bridge-pill">Binary Hardware HAL &amp; Sidecar IPC &middot; Display &middot; Audio &middot; Input &middot; Camera &middot; Power</span>
-          </div>
-
-          <div class="arch-slab platform">
-            <span class="arch-tier">Layer 1 &middot; Platform, Boot &amp; SDK</span>
-            <div class="arch-title"><a href="https://github.com/OpenMZD/mzd-kit" target="_blank" rel="noopener">OpenMZD/mzd-kit</a></div>
-            <p class="arch-desc">Mainline Linux BSP, reversible dual-boot <code>mzd-boot</code> and factory recovery, optional <code>mzdd</code> hardware daemon, C/Rust SDK, and the <code>mzd-vm</code> desktop simulator.</p>
-          </div>
-
-          <div class="arch-bridge" aria-hidden="true">
-            <span class="arch-bridge-pill">Gen-1 Mazda Connect Hardware &amp; Silent Development Bench</span>
-          </div>
-
-          <div class="arch-slab hardware">
-            <div>
-              <span class="arch-tier">Target Hardware</span>
-              <div class="arch-title">Gen-1 Mazda Connect CMU, Display, Commander &amp; USB Hub</div>
-            </div>
-            <a class="cta-link" href="bench-setup/">Wire a bench CMU &rarr;</a>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="repositories">
-        <div class="section-head">
-          <span class="section-kicker">Repository Family</span>
-          <h2>Core OpenMZD repositories</h2>
-          <p class="section-lead">
-            Each repository owns a single architectural layer so contributors can work on platform bring-up, infotainment UX, or phone projection independently.
-          </p>
-        </div>
-
-        <div class="repo-grid">
-          <article class="repo-card">
-            <div class="repo-card-top">
-              <a class="repo-slug" href="https://github.com/OpenMZD/mzd-kit" target="_blank" rel="noopener">OpenMZD/mzd-kit</a>
-              <span class="role-badge accent">Platform &amp; SDK</span>
-            </div>
-            <p>
-              The reusable Gen-1 Mazda Connect hardware platform: mainline Linux BSP, dual-boot <code>mzd-boot</code> with factory restore, <code>mzdd</code> hardware daemon, C and Rust SDK, and the <code>mzd-vm</code> local simulator.
-            </p>
-            <div class="repo-tags">
-              <span class="repo-tag">Linux BSP</span>
-              <span class="repo-tag">mzd-boot</span>
-              <span class="repo-tag">mzdd</span>
-              <span class="repo-tag">C / Rust SDK</span>
-              <span class="repo-tag">mzd-vm</span>
-            </div>
-            <div class="repo-links">
-              <a href="https://github.com/OpenMZD/mzd-kit" target="_blank" rel="noopener">Repository &rarr;</a>
-              <a href="https://openmzd.github.io/mzd-kit/" target="_blank" rel="noopener">Platform Docs &nearr;</a>
-            </div>
-          </article>
-
-          <article class="repo-card">
-            <div class="repo-card-top">
-              <a class="repo-slug" href="https://github.com/OpenMZD/greenlight" target="_blank" rel="noopener">OpenMZD/greenlight</a>
-              <span class="role-badge accent">Flagship OS</span>
-            </div>
-            <p>
-              OpenMZD&rsquo;s flagship pure-Rust infotainment OS built as a clean Layer-2 guest on <code>mzd-kit</code>, featuring direct 60&nbsp;fps GPU rendering, Commander-first cabin UX, native audio and vehicle telemetry, and wireless CarPlay integration.
-            </p>
-            <div class="repo-tags">
-              <span class="repo-tag">Pure Rust</span>
-              <span class="repo-tag">GLES2 60 fps</span>
-              <span class="repo-tag">Layer-2 Guest</span>
-              <span class="repo-tag">Cabin UX</span>
-            </div>
-            <div class="repo-links">
-              <a href="https://github.com/OpenMZD/greenlight" target="_blank" rel="noopener">Repository &rarr;</a>
-              <a href="https://openmzd.github.io/greenlight/" target="_blank" rel="noopener">Project Site &nearr;</a>
-            </div>
-          </article>
-
-          <article class="repo-card">
-            <div class="repo-card-top">
-              <a class="repo-slug" href="https://github.com/OpenMZD/cprxd" target="_blank" rel="noopener">OpenMZD/cprxd</a>
-              <span class="role-badge">CarPlay Sidecar</span>
-            </div>
-            <p>
-              Standalone, head-unit-agnostic Wireless CarPlay receiver daemon written in pure Rust for Linux desktops, single-board computers, and embedded ARM head units. Pluggable as an optional sidecar with zero Mazda dependencies.
-            </p>
-            <div class="repo-tags">
-              <span class="repo-tag">Pure Rust</span>
-              <span class="repo-tag">Wireless CarPlay</span>
-              <span class="repo-tag">Head-Unit Agnostic</span>
-              <span class="repo-tag">GPL-3.0</span>
-            </div>
-            <div class="repo-links">
-              <a href="https://github.com/OpenMZD/cprxd" target="_blank" rel="noopener">Repository &rarr;</a>
-            </div>
-          </article>
-
-          <article class="repo-card">
-            <div class="repo-card-top">
-              <a class="repo-slug" href="https://github.com/OpenMZD/aarxd" target="_blank" rel="noopener">OpenMZD/aarxd</a>
-              <span class="role-badge">Architecture RFC</span>
-            </div>
-            <p>
-              Architecture RFC and clean-room design blueprint for a standalone, head-unit-agnostic Android Auto receiver daemon following the same isolated sidecar IPC model established by <code>cprxd</code>.
-            </p>
-            <div class="repo-tags">
-              <span class="repo-tag">RFC &amp; Blueprint</span>
-              <span class="repo-tag">Android Auto</span>
-              <span class="repo-tag">Sidecar IPC</span>
-              <span class="repo-tag">Design</span>
-            </div>
-            <div class="repo-links">
-              <a href="https://github.com/OpenMZD/aarxd" target="_blank" rel="noopener">Repository &rarr;</a>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="section" id="guides">
-        <div class="section-head">
-          <span class="section-kicker">Hardware &amp; Community</span>
-          <h2>Bench hardware guide &amp; discussions</h2>
-          <p class="section-lead">
-            Set up a quiet desktop test bench with donor Mazda parts, or join design and hardware conversations across the organization.
-          </p>
-        </div>
-
-        <div class="feature-grid">
-          <div class="feature-card featured">
-            <h3>Bench CMU Setup Guide</h3>
-            <p>
-              Complete wiring and bring-up guide for a silent 2014&ndash;2016 Mazda3 Gen-1 development bench: CMU, display, Commander knob, and USB hub without a TAU, amplifier, or speakers.
-            </p>
-            <ul class="feature-points" aria-label="Included bench topics">
-              <li>OEM Part Numbers</li>
-              <li>Wire-Entry Pin Maps</li>
-              <li>12 V B+ &amp; ACC Relay</li>
-              <li>3.3 V TTL UART</li>
-              <li>USB &amp; First Boot</li>
-            </ul>
-            <div class="feature-actions">
-              <a class="btn btn-primary" href="bench-setup/">Open Bench Setup Guide &rarr;</a>
-              <a class="btn btn-secondary" href="bench-setup/#pin-maps">Jump to Pin Maps</a>
-            </div>
-          </div>
-
-          <div class="feature-card">
-            <h3>OpenMZD Discussions</h3>
-            <p>
-              Share bench builds and custom OS captures, ask architecture or hardware wiring questions, and weigh in on RFCs such as <code>aarxd</code> with other builders and contributors.
-            </p>
-            <ul class="feature-points" aria-label="Discussion topics">
-              <li>Hardware &amp; Bench</li>
-              <li>Custom OS Builds</li>
-              <li>RFC Feedback</li>
-              <li>Q&amp;A</li>
-            </ul>
-            <div class="feature-actions">
-              <a class="btn btn-secondary" href="https://github.com/orgs/OpenMZD/discussions" target="_blank" rel="noopener">Open GitHub Discussions &nearr;</a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="principles">
-        <div class="section-head">
-          <span class="section-kicker">Engineering Principles</span>
-          <h2>Built clean-room and safe by default</h2>
-        </div>
-
-        <div class="principles-grid">
-          <div class="principle-card">
-            <h3>Clean-room open source</h3>
-            <p>Published under GNU GPL-3.0-or-later with zero proprietary OEM firmware blobs, closed drivers, or vendor webview runtimes.</p>
-          </div>
-          <div class="principle-card">
-            <h3>Strict layer ownership</h3>
-            <p>Board bring-up stays in <code>mzd-kit</code>, cabin UX stays in <code>greenlight</code>, and phone projection stays portable in <code>cprxd</code> and <code>aarxd</code>.</p>
-          </div>
-          <div class="principle-card">
-            <h3>Reversible vehicle safety</h3>
-            <p>Test from USB without touching internal storage, dual-boot alongside factory Mazda Connect, and return to stock cleanly anytime.</p>
-          </div>
+          <a class="ov-card" href="https://github.com/orgs/OpenMZD/discussions" target="_blank" rel="noopener">
+            <span class="ov-card-head">
+              <span class="ov-card-title">OpenMZD Discussions</span>
+              <span class="ov-arrow" aria-hidden="true">&nearr;</span>
+            </span>
+            <p class="ov-card-desc">Hardware bench builds, architecture questions, and RFC feedback across the organization.</p>
+          </a>
         </div>
       </section>
     </div>
@@ -274,9 +110,9 @@
       </span>
       <div class="footer-links">
         <a href="bench-setup/">Bench Setup</a>
-        <a href="https://github.com/OpenMZD" target="_blank" rel="noopener">GitHub Org</a>
+        <a href="https://github.com/OpenMZD" target="_blank" rel="noopener">GitHub</a>
         <a href="https://github.com/orgs/OpenMZD/discussions" target="_blank" rel="noopener">Discussions</a>
-        <a href="https://github.com/OpenMZD/docs" target="_blank" rel="noopener">Edit Docs</a>
+        <a href="https://github.com/OpenMZD/docs" target="_blank" rel="noopener">Source</a>
       </div>
     </div>
   </footer>
