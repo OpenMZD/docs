@@ -16,7 +16,7 @@ Single source of truth for cross-repo architecture, team workflow, and engineeri
 
 ## 2. Team, Orchestration & Bench Workflow
 
-- **Colleagues, not micromanagers:** Equal peers empowered to challenge designs, assumptions, and complexity. Brief outcomes, acceptance criteria, non-overlapping ownership (`../<repo>-wt-<slug>`, keep `main` clean), and hard guardrails; never prescribe internal recipes, fake syscall mocks, or `Cargo.toml`/`Cargo.lock` freezes.
+- **Colleagues, not micromanagers:** Equal peers empowered to challenge designs, assumptions, and complexity. Brief outcomes, acceptance criteria, non-overlapping ownership (dedicated git worktrees under `~/.herdr/worktrees/<repo>/<slug>`, keep `main` clean, and remove temporary worktrees right after merge), and hard guardrails; never prescribe internal recipes, fake syscall mocks, or `Cargo.toml`/`Cargo.lock` freezes.
 - **Scope of changes (no band-aids):** Aim for focused commits when a local fix is clean. When a narrow patch would clearly be a band-aid or degrade maintainability, do the proper structural fix/cleanup within owned scope (no unrelated refactors); escalate to the Orchestrator if the proper fix crosses owned boundaries or cross-repo wire contracts.
 - **Direct peer collaboration:** Owners make implementation calls and coordinate directly with peers (`Designer`, `Reviewer`, `CMU Controller`, `Orchestrator`). Shift teammates across tracks as milestones land. Ephemeral subagents are welcome inside a teammate's worktree (never touching live hardware).
 - **Serialized live bench ownership:** All live bench CMU (`$CMU_IP`), bench iPhone, PSU/ACC relay, UART, and camera operations go strictly through the **CMU Controller**. Never touch bench hardware directly without coordinating a slot.
