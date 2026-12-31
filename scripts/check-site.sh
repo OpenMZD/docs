@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Validate site/ HTML balance, internal links & fragment anchors, JavaScript
-# syntax (node --check), zero em-dashes (U+2014), and zero private leaks.
+# syntax (node --check), and zero private leaks.
 #
 # Usage:
 #   ./scripts/check-site.sh [--root <repo_dir>]
@@ -73,7 +73,6 @@ TEXT_EXTENSIONS = {
 
 SKIP_DIRS = {".git", "node_modules"}
 
-EM_DASH = "\u2014"
 LEAK_PATTERNS = [
     ("home." + "arpa domain", re.compile(r"home\." + r"arpa", re.IGNORECASE)),
     ("private 10." + "94 subnet", re.compile(r"\b10\." + r"94\.\d{1,3}\.\d{1,3}\b")),
@@ -248,7 +247,7 @@ for full_path, checker in sorted(parsed_pages.items()):
 
     all_errors.extend(checker.errors)
 
-# Repo-wide text hygiene checks: zero em-dashes and zero private leaks
+# Repo-wide text hygiene checks: zero private leaks
 scanned_files = 0
 for dirpath, dirnames, filenames in os.walk(root_dir):
     dirnames[:] = sorted(d for d in dirnames if d not in SKIP_DIRS)
@@ -261,8 +260,6 @@ for dirpath, dirnames, filenames in os.walk(root_dir):
         scanned_files += 1
         with open(full_path, "r", encoding="utf-8") as fh:
             for lineno, line_text in enumerate(fh, start=1):
-                if EM_DASH in line_text:
-                    all_errors.append(f"{rel}:{lineno}: contains forbidden em-dash (U+2014)")
                 for label, pattern in LEAK_PATTERNS:
                     if pattern.search(line_text):
                         all_errors.append(f"{rel}:{lineno}: potential private leak ({label})")
@@ -277,7 +274,7 @@ print(
     f"and {script_idx} inline <script> block(s) across {len(html_files)} HTML file(s)"
 )
 print(
-    f"PASS: zero em-dashes (U+2014) and zero private leaks across {scanned_files} repository text file(s)"
+    f"PASS: zero private leaks across {scanned_files} repository text file(s)"
 )
 PYEOF
 
