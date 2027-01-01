@@ -34,6 +34,7 @@ Single source of truth for cross-repo architecture, team workflow, and engineeri
    - Root-cause hardware/driver/kernel failures empirically (traces, upstream/Stock comparison, cold vs hot states) and measure tradeoffs on hardware before proposing compromises.
    - **TI `WL1285Q` Wi-Fi is 2.4 GHz-only on Mazda Gen-1 PCB (`dual_mode_select = 0x00`):** Ignore `iw phy` Band 2; keep built-in `wlan0` on 2.4 GHz channels 1..=11 using single-role firmware (`wl128x-fw-5-sr.bin`; 5 GHz requires an external USB adapter on `wlan1`).
    - Prefer raw diagnostic/config snapshots (excluding credentials) over over-sanitized summaries.
+   - **Mandatory bench CMU RC smoke gate (`greenlight`):** Before cutting any `greenlight` RC or release, boot the packed bundle on the bench CMU and verify `cprxd` is running, `/run/cprxd/control.sock` is connected, and the bench iPhone SE completes a CarPlay connection.
    - Flag missing CI secrets or broken workflows immediately and fail closed; never silently work around them by hand.
 7. **Clean-room GPL-3.0-or-later & zero leaks:** All original code/docs are `GPL-3.0-or-later` (MIT third-party attributed in `NOTICE`/`LICENSES/`). Never commit OEM blobs, `.ko`, `.up`, flash dumps, RelFS binaries, proprietary CarPlay/VPU/Wi-Fi firmware, automaker logos, private RFC1918 IPs, local lab hostnames, personal paths, MACs/UDIDs/PSKs, Team IDs, or internal agent IDs.
 
