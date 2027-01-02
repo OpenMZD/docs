@@ -24,6 +24,7 @@
       <nav class="nav-pills" aria-label="Primary documentation">
         <a class="nav-pill active" href="./" aria-current="page">Overview</a>
         <a class="nav-pill" href="getting-started/">Getting Started</a>
+        <a class="nav-pill" href="cheatsheet/">Cheat Sheet</a>
         <a class="nav-pill" href="bench-setup/">Bench Setup</a>
       </nav>
 
@@ -84,12 +85,20 @@
       <section class="ov-section" aria-labelledby="guides-heading">
         <h2 id="guides-heading" class="ov-heading">Guides &amp; Community</h2>
         <div class="ov-guide-grid">
-          <a class="ov-card ov-card-featured ov-card-wide" href="getting-started/">
+          <a class="ov-card ov-card-featured" href="getting-started/">
             <span class="ov-card-head">
               <span class="ov-card-title">Getting Started: Install, Upgrade &amp; Recovery</span>
               <span class="ov-arrow" aria-hidden="true">&rarr;</span>
             </span>
-            <p class="ov-card-desc">Supported Gen-1 Mazdas and Stock firmware (<code>74.00.324A</code>, <code>74.00.333A</code>, <code>70.00.367A</code>), single-file <code>.mzd</code> &amp; <code>-usb.zip</code> artifacts, ~1-minute first-time install, 30-second upgrades, zero-USB ~40-second Restore Factory, and drive diagnostics.</p>
+            <p class="ov-card-desc">Supported Gen-1 Mazdas and Stock firmware (<code>74.00.324A</code>, <code>74.00.333A</code>, <code>70.00.367A</code>), <code>.mzd</code> &amp; <code>-usb.zip</code> files, ~1-minute install, 30-second upgrades, and zero-USB Restore Factory.</p>
+          </a>
+
+          <a class="ov-card ov-card-featured" href="cheatsheet/">
+            <span class="ov-card-head">
+              <span class="ov-card-title">mzd-kit Cheat Sheet &amp; OS Quickstart</span>
+              <span class="ov-arrow" aria-hidden="true">&rarr;</span>
+            </span>
+            <p class="ov-card-desc">USB magic files (<code>*.mzd</code>, <code>MZD_DRIVE_DIAG</code>), built-in <code>mzd-init</code> services, persisted <code>p4</code> paths, <code>/tmp</code> logs, <code>mzdctl</code> debugging, and a 3-step custom OS quickstart in Rust or C.</p>
           </a>
 
           <a class="ov-card" href="bench-setup/">
@@ -120,6 +129,7 @@
       </span>
       <div class="footer-links">
         <a href="getting-started/">Getting Started</a>
+        <a href="cheatsheet/">Cheat Sheet</a>
         <a href="bench-setup/">Bench Setup</a>
         <a href="https://discord.gg/kSDvCh2GH" target="_blank" rel="noopener">Discord</a>
         <a href="https://github.com/orgs/OpenMZD/discussions" target="_blank" rel="noopener">Discussions</a>
