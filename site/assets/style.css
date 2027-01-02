@@ -554,19 +554,36 @@ pre code {
 }
 
 @media (max-width: 620px) {
+  :root,
+  [data-theme="dark"],
+  [data-theme="light"] {
+    --topbar-h: 104px;
+  }
+  .topbar {
+    height: auto;
+    min-height: 62px;
+  }
   .topbar-inner {
-    padding: 0 14px;
-    gap: 10px;
+    flex-wrap: wrap;
+    padding: 10px 16px;
+    gap: 10px 12px;
   }
   .brand-title {
-    font-size: 14px;
+    font-size: 15px;
   }
   .topbar-meta a {
     display: none;
   }
+  .nav-pills {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+  }
   .nav-pill {
-    padding: 4px 9px;
-    font-size: 12px;
+    flex: 1 1 auto;
+    text-align: center;
+    padding: 5px 10px;
+    font-size: 12.5px;
   }
   .theme-toggle span {
     display: none;

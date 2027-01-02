@@ -89,31 +89,32 @@
               <h3>Mazda Connect <code>74.00.324A</code>, <code>74.00.333A</code> &amp; <code>70.00.367A</code></h3>
               <ul>
                 <li><strong>NA &amp; EU:</strong> <code>74.00.324A</code> <em>(NA live-proven on real car &amp; bench; EU layout &amp; bootloader allowlist verified, live EU hardware runs pending)</em></li>
-                <li><strong>4A / ADR (Australia &amp; RoW):</strong> <code>74.00.333A</code> <em>(layout, dynamic <code>7,791</code>-sector TOOB &amp; bootloader allowlist verified, live 4A hardware runs pending)</em></li>
+                <li><strong>4A / ADR (Australia &amp; RoW):</strong> <code>74.00.333A</code> <em>(layout, dynamic <code>7,786</code>-sector TOOB / <code>7,791</code>-sector protected boundary &amp; bootloader allowlist verified; live 4A hardware runs pending)</em></li>
                 <li><strong>Late v70:</strong> <code>70.00.367A</code> <em>(kernel symbol gate &amp; <code>IBC 1.68.17</code> allowlist verified, live hardware runs pending)</em></li>
               </ul>
-              <p><strong>Running older <code>v55</code>, <code>v59</code>, or early <code>v70</code>?</strong> Update Stock Mazda Connect to <code>v74</code> first. Before loading <code>oc_kexec_jump.ko</code>, <code>mzd-bootstrap</code> checks <code>/proc/kallsyms</code> and read-only SPI-NOR <code>mtd0..mtd3</code> hashes; unsupported versions are calmly refused with <strong>0 bytes written</strong>.</p>
+              <p><strong>Running older <code>v55</code>, <code>v59</code>, or early <code>v70</code>?</strong> Update Stock Mazda Connect to <code>v74</code> first. Before loading <code>oc_kexec_jump.ko</code>, <code>mzd-bootstrap</code> checks <code>/proc/kallsyms</code> and read-only SPI-NOR <code>mtd0</code>/<code>mtd2</code>/<code>mtd3</code> SHA-256 hashes plus the <code>mtd1[0] == 0xff</code> boot-select check; unsupported versions are calmly refused with <strong>0 bytes written</strong>.</p>
             </section>
           </div>
 
-          <div class="guide-grid-2" style="margin-top:16px;">
+          <div class="guide-grid-2 guide-grid-gap">
             <section class="guide-card">
               <span class="pill-tag pill-ok">Works Today in Greenlight</span>
               <h3>Daily-driver essentials</h3>
               <ul>
                 <li>Instant <strong>Wireless CarPlay</strong> via <code>cprxd</code> on the stock factory USB hub (zero hardware retrofit)</li>
-                <li>Native <strong>FM/RDS radio</strong>, lossless USB audio (FLAC / MP3 / WAV), and factory <strong>Bose DSP</strong></li>
+                <li>Factory <strong>Bose DSP &amp; tone EQ</strong> and lossless <strong>USB WAV</strong> audio playback</li>
                 <li>Physical <strong>Commander knob</strong>, steering-wheel controls, day/night brightness, and automatic <strong>FMVSS 111 backup camera</strong></li>
-                <li>Optional offline maps on a removable SD card or USB drive, plus 1-click fallback to untouched Stock Mazda Connect anytime</li>
+                <li>Optional offline <code>.glmap</code> maps on a removable SD card or USB drive <em>(onboard GNSS live sky-antenna fix is simulator-verified / car-test pending)</em>, plus 1-click fallback to untouched Stock Mazda Connect anytime</li>
               </ul>
             </section>
 
             <section class="guide-card">
-              <span class="pill-tag pill-warn">Honest Gaps vs Stock Mazda Connect</span>
-              <h3>What stays in Stock for now</h3>
+              <span class="pill-tag pill-warn">Honest Gaps &amp; Pending vs Stock</span>
+              <h3>What stays in Stock or awaits car testing</h3>
               <ul>
                 <li><strong>Not yet supported:</strong> Wireless Android Auto (<code>aarxd</code> is in active design), wired CarPlay (wireless only today), AM radio / SiriusXM / HD Radio / CD player, factory Mazda offline navigation, standalone non-CarPlay Bluetooth HFP/A2DP audio, and Mazda factory apps (Fuel Economy Monitor, SiriusXM Traffic).</li>
-                <li><strong>Vehicle &amp; maintenance settings:</strong> Door locks, lighting, wipers, and oil/tire maintenance resets are not yet built into Greenlight. Track service intervals separately or boot Stock Mazda Connect from the Boot Menu whenever you need them.</li>
+                <li><strong>Experimental / pending codecs &amp; radio:</strong> <strong>FM/RDS radio</strong> (experimental opt-in on NA Bose Try mode only; live RDS pending) and <strong>FLAC / MP3 USB playback</strong> (metadata indexed; PCM decoders pending).</li>
+                <li><strong>Vehicle &amp; maintenance settings:</strong> Door Locks, Lighting, Turn Signals &amp; Wipers, Safety, ADD HUD, and oil/tire/scheduled maintenance resets are built and simulator-verified, awaiting end-to-end live-car verification across trims. Stock Mazda Connect stays untouched via the Boot Menu as fallback anytime.</li>
               </ul>
             </section>
           </div>
@@ -205,38 +206,38 @@
             <table class="guide-table" aria-label="Regional first-time install duration and eMMC storage budget">
               <thead>
                 <tr>
-                  <th>Region &amp; Stock Version</th>
-                  <th>Stock <code>p1</code> Used</th>
-                  <th>First-Time Install &amp; Restore Time</th>
-                  <th><code>p1</code> Shrink Floor</th>
-                  <th><code>p4</code> OS Space</th>
-                  <th>Hardware Status</th>
+                  <th scope="col">Region &amp; Stock Version</th>
+                  <th scope="col">Stock <code>p1</code> Used</th>
+                  <th scope="col">First-Time Install &amp; Restore Time</th>
+                  <th scope="col"><code>p1</code> Shrink Floor</th>
+                  <th scope="col"><code>p4</code> OS Space</th>
+                  <th scope="col">Hardware Status</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>NA</strong> &middot; <code>74.00.324A</code></td>
+                  <th scope="row"><strong>NA</strong> &middot; <code>74.00.324A</code></th>
                   <td class="num">877 MiB</td>
                   <td class="num">~6 min</td>
                   <td class="num">&ge; 920 MiB</td>
                   <td class="num">1,968 MiB</td>
-                  <td><span class="pill-tag pill-ok" style="margin:0;">Car &amp; Bench Proven</span></td>
+                  <td><span class="pill-tag pill-ok pill-inline">Car &amp; Bench Proven</span></td>
                 </tr>
                 <tr>
-                  <td><strong>4A / ADR</strong> &middot; <code>74.00.333A</code></td>
+                  <th scope="row"><strong>4A / ADR</strong> &middot; <code>74.00.333A</code></th>
                   <td class="num">1,979 MiB</td>
                   <td class="num">~13 min</td>
                   <td class="num">&ge; 1,980 MiB</td>
                   <td class="num">812 MiB</td>
-                  <td><span class="pill-tag pill-warn" style="margin:0;">Layout Verified &middot; Live Pending</span></td>
+                  <td><span class="pill-tag pill-warn pill-inline">Layout Verified &middot; Live Pending</span></td>
                 </tr>
                 <tr>
-                  <td><strong>EU</strong> &middot; <code>74.00.324A</code></td>
+                  <th scope="row"><strong>EU</strong> &middot; <code>74.00.324A</code></th>
                   <td class="num">2,413 MiB</td>
                   <td class="num">~16 min</td>
                   <td class="num">&ge; 2,415 MiB</td>
                   <td class="num">512 MiB</td>
-                  <td><span class="pill-tag pill-warn" style="margin:0;">Layout Verified &middot; Live Pending</span></td>
+                  <td><span class="pill-tag pill-warn pill-inline">Layout Verified &middot; Live Pending</span></td>
                 </tr>
               </tbody>
             </table>
@@ -251,12 +252,12 @@
         <section id="upgrade" class="guide-section">
           <div class="guide-section-head"><span class="step-badge">05</span><h2>Updating &amp; upgrading</h2></div>
 
-          <div class="callout callout-accent" style="margin-top:0; margin-bottom:16px;">
+          <div class="callout callout-accent callout-lead">
             <p><strong>Already installed on <code>v0.5.2</code> / <code>rc11</code> (or earlier Two-Stage)? 30-second zero-uninstall upgrade to <code>v0.6.0</code>:</strong></p>
             <p>You do <strong>not</strong> need to run Restore Factory. Prepare a standard <code>greenlight-&lt;ver&gt;-usb.zip</code> FAT32 stick (unzipped to USB root), then:</p>
             <p><strong>1.</strong> <strong>Hold Back</strong> while booting &rarr; choose <strong>Boot Mazda Connect</strong> (<code>~10&nbsp;s</code>).<br>
             <strong>2.</strong> Plug in the USB stick once Mazda Connect loads &rarr; tap <strong>Install</strong> (<code>~20&nbsp;s</code>).</p>
-            <p>Stage&nbsp;2 upgrades Stage&nbsp;1 and atomically swaps your OS on <code>p4</code> while preserving <code>mmcblk0p1</code>, <code>mmcblk0p2</code>, and all <code>p4:/mzd-boot/persist/</code> Bluetooth/CarPlay pairings and settings.</p>
+            <p>Stage&nbsp;2 updates Stage&nbsp;1, <code>p3</code> Stage&nbsp;2 recovery, and atomically swaps your OS on <code>p4</code> while preserving <code>mmcblk0p1</code>, <code>mmcblk0p2</code>, and all <code>p4:/mzd-boot/persist/</code> Bluetooth/CarPlay pairings and settings.</p>
           </div>
 
           <div class="guide-grid-2">
@@ -265,7 +266,7 @@
               <h3>Wi-Fi OTA via Companion Web App</h3>
               <ol>
                 <li>Download <strong><code>greenlight-&lt;ver&gt;.mzd</code></strong> onto your phone or laptop.</li>
-                <li>While parked, open <strong>Settings &rarr; System &rarr; Wi-Fi &amp; Updates</strong> in Greenlight and connect to the car (or join the same Home Wi-Fi), then open <code>http://greenlight.local/</code>.</li>
+                <li>While parked, open <strong>Settings &rarr; System &rarr; Wi-Fi &amp; Updates</strong> in Greenlight, connect to the car&rsquo;s Wi-Fi network (scan the on-screen QR code &mdash; the Companion server binds strictly to the car&rsquo;s Wi-Fi SoftAP while parked; Home Wi-Fi joins automatically after engine-off during Post-Drive Power Hold), and open <code>http://greenlight.local/</code> (or <code>192.168.100.1</code> fallback).</li>
                 <li>Upload the single <code>.mzd</code> file. Greenlight verifies <code>p4</code> free space upfront (protecting tight EU <code>512&nbsp;MiB</code> partitions before upload), stages the file atomically to <code>p4:/mzd-boot/persist/mzd/staged-update.mzd</code>, and reboots into unattended Stage&nbsp;2 <code>ApplyStaged</code> (<code>~10&ndash;25&nbsp;s</code> atomic <code>os.next &rarr; os</code> swap, <strong>0</strong> Mazda <code>p1</code> writes).</li>
               </ol>
             </section>
@@ -324,7 +325,7 @@
                 <li><strong>Hold <code>Back</code> while booting</strong> (or choose <strong>Settings &rarr; System &rarr; Boot Options&hellip;</strong> while parked) &rarr; select <strong>Restore Factory</strong> &rarr; confirm (requires <code>&ge; 11.0&nbsp;V</code>; keep engine running or press brake / open driver door every 5 minutes).</li>
                 <li>Wait for <strong>Factory Restored</strong> (<code>~6&nbsp;min</code> NA / <code>~13&nbsp;min</code> 4A ADR / <code>~16&nbsp;min</code> EU), <strong>unplug the USB/SD drive</strong> to unlock <strong>Restart</strong>, and press Commander <strong>OK</strong>.</li>
               </ol>
-              <p><strong>Verified live hardware receipt:</strong> Proven 0-byte-diff across all SPI-NOR <code>mtd0..mtd8</code>, full <code>22.9&nbsp;MiB</code> <code>/dev/ffx00</code> (Sector&nbsp;0, Stock window, and <code>0xFE</code> tail), 512&nbsp;B MBR, full <code>mmcblk0p1</code>, <code>mmcblk0p2</code>, <code>boot0</code>, and scrubbed <code>boot1</code> in <strong><code>5m&nbsp;46s</code></strong> on NA <code>74.00.324A</code> (plus mid-restore hard <code>0.000&nbsp;W</code> power-cut resume): <a href="https://github.com/OpenMZD/mzd-kit/issues/90#issuecomment-8294117332" target="_blank" rel="noopener">mzd-kit#90 live receipt &nearr;</a>.</p>
+              <p><strong>Verified live hardware receipt:</strong> Proven 0-byte-diff across all SPI-NOR <code>mtd0..mtd8</code>, full <code>21.8&nbsp;MiB</code> (<code>22,908,928&nbsp;B</code>) <code>/dev/ffx00</code> (Sector&nbsp;0, Stock window, and <code>0xFE</code> tail), 512&nbsp;B MBR, full <code>mmcblk0p1</code>, <code>mmcblk0p2</code>, <code>boot0</code>, and scrubbed <code>boot1</code> in <strong><code>5m&nbsp;46s</code></strong> on NA <code>74.00.324A</code> (plus mid-restore hard <code>0.000&nbsp;W</code> power-cut resume): <a href="https://github.com/OpenMZD/mzd-kit/issues/90#issuecomment-8294117332" target="_blank" rel="noopener">mzd-kit#90 live receipt &nearr;</a>.</p>
             </section>
 
             <section class="guide-card">
@@ -349,8 +350,8 @@
             <section class="guide-card">
               <h3>Collect drive logs automatically (<code>MZD_DRIVE_DIAG</code>)</h3>
               <ul>
-                <li><strong>USB stick or writable SD card:</strong> Create an empty 0-byte file named <code>MZD_DRIVE_DIAG</code> in the root directory of a FAT32 USB drive or SD card and leave it plugged in while driving. <code>mzd-diag</code> and <code>mzd-boot</code> automatically write zero-secret logs under <code>mzd-drive-logs/boot-NNN/</code> (and <code>mzd-drive-logs/latest/</code>) plus <code>mzd-boot.log</code>.</li>
-                <li><strong>Over Wi-Fi (no card pull):</strong> Open <code>http://greenlight.local/</code> in the Companion Web App while parked and download recent drive logs directly to your phone or laptop.</li>
+                <li><strong>USB stick or writable SD card:</strong> Create an empty 0-byte file named <code>MZD_DRIVE_DIAG</code> in the root directory of a FAT32 USB drive or SD card and leave it plugged in while driving. <code>mzd-diag</code> and <code>mzd-boot</code> automatically write zero-secret logs under <code>mzd-drive-logs/boot-NNN/</code> (and <code>mzd-drive-logs/latest/</code>) alongside <code>mzd-drive-logs/mzd-boot.log</code>.</li>
+                <li><strong>Over Wi-Fi (no card pull):</strong> Connect to the car&rsquo;s Wi-Fi network while parked and open <code>http://greenlight.local/</code> (or <code>192.168.100.1</code> fallback) in the Companion Web App to download recent drive logs directly to your phone or laptop.</li>
               </ul>
               <p>Logs never include passwords or keys, and automatically record build versions, Bose/amp trim, and hardware metadata &mdash; you do not need to look them up by hand.</p>
             </section>

@@ -136,6 +136,10 @@
   gap: 16px;
 }
 
+.guide-grid-gap {
+  margin-top: 16px;
+}
+
 .guide-card {
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -201,6 +205,10 @@
   margin-bottom: 8px;
 }
 
+.pill-inline {
+  margin-bottom: 0;
+}
+
 .pill-ok {
   color: var(--ok);
   background: var(--ok-bg);
@@ -245,12 +253,13 @@
   border-left-color: var(--warn);
 }
 
-.callout-ok {
-  border-left-color: var(--ok);
-}
-
 .callout-accent {
   border-left-color: var(--accent);
+}
+
+.callout-lead {
+  margin-top: 0;
+  margin-bottom: 16px;
 }
 
 .callout p {
@@ -317,23 +326,30 @@
   line-height: 1.5;
 }
 
-.guide-table th {
+.guide-table thead th {
   font-size: 12px;
   font-weight: 650;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--dim);
+  color: var(--muted);
   background: var(--bg-subtle);
+}
+
+.guide-table tbody th {
+  font-weight: 500;
+  color: var(--muted);
 }
 
 .guide-table td {
   color: var(--muted);
 }
 
+.guide-table tbody th strong,
 .guide-table td strong {
   color: var(--text-strong);
 }
 
+.guide-table tr:last-child th,
 .guide-table tr:last-child td {
   border-bottom: none;
 }
