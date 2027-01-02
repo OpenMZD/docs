@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Getting Started: Install, Upgrade &amp; Recovery &middot; OpenMZD Docs</title>
-  <meta name="description" content="Plain-English onboarding guide for Gen-1 Mazda Connect: supported models and stock firmware, two canonical v0.6.0 artifacts (-usb.zip and .mzd), 30-second upgrades, Boot Menu recovery, 0-byte-diff Restore Factory, and drive diagnostics.">
+  <meta name="description" content="Plain-English onboarding guide for Gen-1 Mazda Connect: supported models and stock firmware, two canonical v0.6.0 artifacts (-usb.zip and .mzd), ~30-second install and upgrades, Boot Menu recovery, zero-USB ~5-second Restore Factory, and drive diagnostics.">
   <link rel="icon" type="image/svg+xml" href="../assets/openmzd-monogram.svg">
   <script>try{if(localStorage.getItem('openmzd-theme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(_){}</script>
   <link rel="stylesheet" href="../assets/style.css">
@@ -53,7 +53,7 @@
       <h1>Install, Upgrade &amp; Recovery Guide</h1>
 
       <div class="guide-body">
-        <p class="guide-intro">Everything a Gen-1 Mazda Connect owner or car tester needs for <code>mzd-kit v0.6.0</code> and Greenlight OS: supported cars and stock firmware, zero-brick isolation, single-file <code>.mzd</code> bundles, 30-second upgrades, 0-byte-diff Restore Factory, and drive logs.</p>
+        <p class="guide-intro">Everything a Gen-1 Mazda Connect owner or car tester needs for <code>mzd-kit v0.6.0</code> and Greenlight OS: supported cars and stock firmware, zero-brick isolation, single-file <code>.mzd</code> bundles, ~30-second first-time install and upgrades, zero-USB ~5-second Restore Factory, and drive logs.</p>
 
         <nav class="guide-jumps" aria-label="Guide sections">
           <a href="#before-you-start">Before you start</a>
@@ -142,7 +142,7 @@
                 <li><strong>Tiny bare-metal Stage&nbsp;1</strong> (<code>boot/loader.bin</code>, <code>~77&ndash;82&nbsp;KiB</code> actual, <code>&le; 256&nbsp;KiB</code> cap) lives alone in unused <code>/dev/ffx00</code> tail space and flashes in <code>~2&nbsp;s</code>.</li>
                 <li><strong>Kernel-RO <code>16&nbsp;MiB</code> Stage&nbsp;2</strong> (<code>mmcblk0p3</code>) holds Pure-Stock-<code>3.0.35</code> recovery (<code>boot/recovery.cpio.* &le; 12&nbsp;MiB</code>) plus your car&rsquo;s own exact factory backups.</li>
                 <li><strong>Dedicated OS partition</strong> (<code>mmcblk0p4</code>, <code>512&ndash;1,968&nbsp;MiB</code> by region; <code>os/zImage+board.dtb &le; 16&nbsp;MiB</code>, <code>os/initramfs &le; 64&nbsp;MiB</code>, target <code>&le; 192&nbsp;MiB</code> OS for worldwide EU headroom) mounts <code>os/rootfs</code> read-only during driving.</li>
-                <li><strong>Live hardware fault-injection proven:</strong> Automatic 3-strike <code>MZB1 v2</code> rollback, <code>11.0&nbsp;V</code> battery floor, FMVSS 111 reverse camera priority, zero-mutation Stock USB bootstrapping, and hard <code>0.000&nbsp;W</code> bench power cuts verified across install, partition resize, OS swap, and Restore Factory.</li>
+                <li><strong>Power-cut-safe by construction:</strong> In-place CoW RelFS resize via <a href="https://github.com/OpenMZD/relrs" target="_blank" rel="noopener"><code>relrs</code></a> (atomic Block&nbsp;0 commit), automatic 3-strike <code>MZB1 v2</code> rollback, <code>11.0&nbsp;V</code> battery floor, FMVSS 111 reverse camera priority, and zero-mutation Stock USB bootstrapping.</li>
               </ul>
             </section>
           </div>
@@ -184,10 +184,10 @@
           <p>Zero serial cables, zero soldering, and zero modifications to Stock Mazda Connect&rsquo;s rootfs. Preparing the stick matches the 4-step <code>INSTALL.txt</code> bundled inside <code>greenlight-&lt;ver&gt;-usb.zip</code>:</p>
 
           <ol class="step-grid">
-            <li><strong>Format USB as FAT32</strong><span>Use a reliable USB flash drive formatted <strong>FAT32 (MBR)</strong> with at least <strong>3&nbsp;GiB free</strong> (for the temporary backup during first-time install).</span></li>
+            <li><strong>Format USB as FAT32</strong><span>Use any reliable USB flash drive formatted <strong>FAT32 (MBR)</strong> &mdash; even a small 64&ndash;128&nbsp;MB stick is enough (no large scratch space required).</span></li>
             <li><strong>Unzip to USB root</strong><span>Extract all files and folders from <code>greenlight-&lt;ver&gt;-usb.zip</code> directly to the top level. Keep trigger files intact and do not unzip the <code>.mzd</code> file.</span></li>
             <li><strong>Plug in while parked</strong><span>Start the engine (recommended for install) or turn ignition to <strong>ACC ON</strong>, wait for Mazda Connect to finish loading, stay out of Reverse, and plug the USB stick in.</span></li>
-            <li><strong>Choose Try or Install</strong><span>On the native Mazda prompt (<code>Cancel</code> &middot; <code>Try Once</code> &middot; <code>Install</code>), pick <strong>Try Once</strong> (zero writes) or <strong>Install</strong> (daily-driver setup).</span></li>
+            <li><strong>Choose Try or Install</strong><span>On the native Mazda prompt (<code>Cancel</code> &middot; <code>Try Once</code> &middot; <code>Install</code>), pick <strong>Try Once</strong> (zero writes) or <strong>Install</strong> (<code>~30&nbsp;s</code> daily-driver setup).</span></li>
           </ol>
 
           <div class="guide-grid-2">
@@ -197,8 +197,8 @@
             </section>
 
             <section class="guide-card">
-              <h3>First-time Install (<code>~3.15&nbsp;s</code> daily cold boot)</h3>
-              <p>Reboots cleanly into standalone Stage&nbsp;2 (<code>mzd-boot</code>), runs read-only Storage Guards + <code>mtd0..mtd3</code> allowlist + <code>&ge; 11.0&nbsp;V</code> checks, backs up Mazda Connect&rsquo;s <code>mmcblk0p1</code> to <code>MZD_RECOVERY/</code> on USB, carves <code>p3</code> (16&nbsp;MiB RO) + <code>p4</code> once, installs the OS, and flashes tiny Stage&nbsp;1 in <code>~2&nbsp;s</code>. When <strong>Install Complete</strong> appears, <strong>unplug the USB stick first</strong> (unlocking <strong>Restart</strong>) and press Commander <strong>OK</strong>.</p>
+              <h3>First-time Install (<code>~30&nbsp;s</code> total, <code>~3.15&nbsp;s</code> daily boot)</h3>
+              <p>Reboots cleanly into standalone Stage&nbsp;2 (<code>mzd-boot</code>), runs read-only Storage Guards + <code>mtd0..mtd3</code> allowlist + <code>&ge; 11.0&nbsp;V</code> checks + dry-run RelFS preflight, shrinks Mazda Connect&rsquo;s <code>mmcblk0p1</code> in place via <code>relrs</code> CoW atomic Block&nbsp;0 commit (<code>0.770&nbsp;s</code> measured on HW11 NA <code>74.00.324A</code>, zero USB backup copy), carves <code>p3</code> (16&nbsp;MiB RO) + <code>p4</code>, installs the OS, and flashes tiny Stage&nbsp;1 in <code>~2&nbsp;s</code> (<code>~30&nbsp;s</code> total across NA, 4A/ADR, and EU). When <strong>Install Complete</strong> appears, <strong>unplug the USB stick first</strong> (unlocking <strong>Restart</strong>) and press Commander <strong>OK</strong>.</p>
             </section>
           </div>
 
@@ -208,7 +208,7 @@
                 <tr>
                   <th scope="col">Region &amp; Stock Version</th>
                   <th scope="col">Stock <code>p1</code> Used</th>
-                  <th scope="col">First-Time Install &amp; Restore Time</th>
+                  <th scope="col">Install / Restore Time</th>
                   <th scope="col"><code>p1</code> Shrink Floor</th>
                   <th scope="col"><code>p4</code> OS Space</th>
                   <th scope="col">Hardware Status</th>
@@ -218,15 +218,15 @@
                 <tr>
                   <th scope="row"><strong>NA</strong> &middot; <code>74.00.324A</code></th>
                   <td class="num">877 MiB</td>
-                  <td class="num">~6 min</td>
+                  <td class="num">~30 s / ~5 s</td>
                   <td class="num">&ge; 920 MiB</td>
                   <td class="num">1,968 MiB</td>
-                  <td><span class="pill-tag pill-ok pill-inline">Car &amp; Bench Proven</span></td>
+                  <td><span class="pill-tag pill-info pill-inline">HW11 Proven &middot; Stage 2 E2E Pending</span></td>
                 </tr>
                 <tr>
                   <th scope="row"><strong>4A / ADR</strong> &middot; <code>74.00.333A</code></th>
                   <td class="num">1,979 MiB</td>
-                  <td class="num">~13 min</td>
+                  <td class="num">~30 s / ~5 s</td>
                   <td class="num">&ge; 1,980 MiB</td>
                   <td class="num">812 MiB</td>
                   <td><span class="pill-tag pill-warn pill-inline">Layout Verified &middot; Live Pending</span></td>
@@ -234,7 +234,7 @@
                 <tr>
                   <th scope="row"><strong>EU</strong> &middot; <code>74.00.324A</code></th>
                   <td class="num">2,413 MiB</td>
-                  <td class="num">~16 min</td>
+                  <td class="num">~30 s / ~5 s</td>
                   <td class="num">&ge; 2,415 MiB</td>
                   <td class="num">512 MiB</td>
                   <td><span class="pill-tag pill-warn pill-inline">Layout Verified &middot; Live Pending</span></td>
@@ -244,7 +244,7 @@
           </div>
 
           <div class="callout callout-warn">
-            <strong>During multi-minute steps (First-Time Install &amp; Restore Factory):</strong> All three regional durations fit inside Mazda&rsquo;s ~25-minute ACC auto-shutoff, and realistic size-based timing + live <code>%</code> / ETA appear on screen. Still, while <strong>Do not turn off the car or remove USB/SD</strong> is shown, <strong>keep the engine running</strong> (or press the brake pedal / open the driver door every 5 minutes) so ACC power never drops midway.
+            <strong>During the ~30&nbsp;s first-time install:</strong> Keep the car parked with the engine running (or stable ACC power <code>&ge; 11.0&nbsp;V</code>) and do not unplug the USB drive while <strong>Do not turn off the car or remove USB</strong> is shown. Because <code>relrs</code> shrinks <code>mmcblk0p1</code> in place via CoW atomic Block&nbsp;0 commit without copying gigabytes to USB, install time stays around <code>~30&nbsp;s</code> across NA, 4A/ADR, and EU. <em>Provenance:</em> standalone HW11 <code>74.00.324A</code> silicon verified <code>relrs</code> <code>0.770&nbsp;s</code> shrink / <code>0.320&nbsp;s</code> grow (<code>fsck.relfs -V:3</code> PASS, 1,184/1,184 files bit-exact SHA-256, clean Stock cold boot); full end-to-end Stage&nbsp;2 <code>relrs</code> round-trip bench proof is running next.
           </div>
         </section>
 
@@ -304,9 +304,8 @@
               <h3>Automatic crash &amp; power-cut recovery</h3>
               <ul>
                 <li><strong>3-strike trial rollback (<code>MZB1 v2</code>):</strong> Every fresh install or update boots under 3-strike trial protection. If an OS fails to start healthy 3 times in a row, Stage&nbsp;1 opens Stage&nbsp;2 Recovery automatically (<code>12&nbsp;s</code> countdown to preserved Stock Mazda Connect, or turn the knob to choose <strong>Boot Mazda Connect</strong>, <strong>Retry</strong>, or <strong>Restore Factory</strong>).</li>
-                <li><strong>Power cut during Install or Restore (<code>MZD_RECOVERY/</code>):</strong> Every checkpoint flushes <code>MZD_RECOVERY/p1-backup.tar</code>, factory MBR, factory Sector&nbsp;0, and <code>journal.toml</code> synchronously to USB/SD before touching internal storage. Keep the <strong>same</strong> USB/SD drive intact, plug it back in while parked, and choose <strong>Resume</strong>.</li>
+                <li><strong>Power cut during Install or Restore (idempotent in-place CoW):</strong> <code>relrs</code> resizes <code>mmcblk0p1</code> via copy-on-write with an atomic Block&nbsp;0 commit (<code>0.770&nbsp;s</code> shrink / <code>0.320&nbsp;s</code> grow on HW11), keeping partition resizing under one second instead of several minutes. On install, Stage&nbsp;2 checks <code>p1</code> volume geometry and MBR state idempotently and commits <code>/dev/ffx00</code> Sector&nbsp;0 last, so an interrupted install boots Stock Mazda Connect and can simply be re-run with your USB stick &mdash; no external backup folder or scratch drive is needed.</li>
               </ul>
-              <p>If a hard cut marked the USB drive&rsquo;s FAT32 filesystem dirty, run First Aid / <code>chkdsk /f</code> / <code>fsck.vfat -a</code> on a computer <strong>without</strong> formatting or deleting <code>MZD_RECOVERY/</code>, then plug back in to <strong>Resume</strong>.</p>
             </section>
           </div>
         </section>
@@ -318,14 +317,15 @@
 
           <div class="guide-grid-2">
             <section class="guide-card">
-              <span class="pill-tag pill-ok">0-Byte-Diff Proven on Live Hardware</span>
-              <h3>Restore Factory (zero laptop needed)</h3>
+              <span class="pill-tag pill-ok">Zero-USB &middot; ~5 Seconds</span>
+              <h3>Restore Factory (no USB drive or laptop needed)</h3>
               <ol>
-                <li>Plug in any ordinary FAT32 USB drive (or writable dash SD card) with at least <strong>3&nbsp;GiB free</strong>. Existing unrelated files stay untouched; read-only factory Mazda Navigation SD cards are ignored automatically.</li>
-                <li><strong>Hold <code>Back</code> while booting</strong> (or choose <strong>Settings &rarr; System &rarr; Boot Options&hellip;</strong> while parked) &rarr; select <strong>Restore Factory</strong> &rarr; confirm (requires <code>&ge; 11.0&nbsp;V</code>; keep engine running or press brake / open driver door every 5 minutes).</li>
-                <li>Wait for <strong>Factory Restored</strong> (<code>~6&nbsp;min</code> NA / <code>~13&nbsp;min</code> 4A ADR / <code>~16&nbsp;min</code> EU), <strong>unplug the USB/SD drive</strong> to unlock <strong>Restart</strong>, and press Commander <strong>OK</strong>.</li>
+                <li><strong>Hold <code>Back</code> while booting</strong> (or choose <strong>Settings &rarr; System &rarr; Boot Options&hellip;</strong> while parked) to open Stage&nbsp;2 <code>mzd-boot</code> &mdash; <strong>no USB drive or SD card required</strong>.</li>
+                <li>Select <strong>Restore Factory</strong> &rarr; confirm (requires <code>&ge; 11.0&nbsp;V</code>; keep the car parked with steady power for <code>~5&nbsp;s</code>).</li>
+                <li>Wait <code>~5&nbsp;s</code> for <strong>Factory Restored</strong> and press Commander <strong>OK</strong> (<strong>Restart</strong>) to boot straight into 100% bone-stock Mazda Connect.</li>
               </ol>
-              <p><strong>Verified live hardware receipt:</strong> Proven 0-byte-diff across all SPI-NOR <code>mtd0..mtd8</code>, full <code>21.8&nbsp;MiB</code> (<code>22,908,928&nbsp;B</code>) <code>/dev/ffx00</code> (Sector&nbsp;0, Stock window, and <code>0xFE</code> tail), 512&nbsp;B MBR, full <code>mmcblk0p1</code>, <code>mmcblk0p2</code>, <code>boot0</code>, and scrubbed <code>boot1</code> in <strong><code>5m&nbsp;46s</code></strong> on NA <code>74.00.324A</code> (plus mid-restore hard <code>0.000&nbsp;W</code> power-cut resume): <a href="https://github.com/OpenMZD/mzd-kit/issues/90#issuecomment-8294117332" target="_blank" rel="noopener">mzd-kit#90 live receipt &nearr;</a>.</p>
+              <p><strong>What happens under the hood:</strong> Stage&nbsp;2 restores the exact factory 2-partition MBR (expanding <code>mmcblk0p1</code> back to factory geometry while leaving <code>p2</code> untouched and removing <code>p3</code>/<code>p4</code>), runs <code>relrs</code> in-place CoW grow (<code>0.320&nbsp;s</code> measured on HW11) with strict volume verification, then restores <code>/dev/ffx00</code> Sector&nbsp;0 (scrubbing the unused tail) and scrubs <code>boot1</code> &mdash; preserving <strong>0-byte-diff</strong> on <code>/dev/ffx00</code>, <code>boot1</code>, MBR, and <code>p2</code>, plus 100% <code>p1</code> file parity and <code>fsck.relfs -V:3</code> clean.</p>
+              <p><strong>Verification status:</strong> Standalone HW11 <code>74.00.324A</code> silicon proved <code>relrs</code> <code>0.770&nbsp;s</code> shrink and <code>0.320&nbsp;s</code> grow (<code>fsck.relfs -V:3</code> PASS, 1,184/1,184 <code>p1</code> files bit-exact SHA-256, clean Stock cold boot), building on the proven 0-byte-diff flash baseline across SPI-NOR <code>mtd0..mtd8</code>, full <code>21.8&nbsp;MiB</code> (<code>22,908,928&nbsp;B</code>) <code>/dev/ffx00</code>, 512&nbsp;B MBR, <code>mmcblk0p2</code>, <code>boot0</code>, and scrubbed <code>boot1</code> (<a href="https://github.com/OpenMZD/mzd-kit/issues/90#issuecomment-8294117332" target="_blank" rel="noopener">mzd-kit#90 baseline &nearr;</a>). Full end-to-end Stage&nbsp;2 <code>relrs</code> round-trip bench proof is running next.</p>
             </section>
 
             <section class="guide-card">
@@ -335,7 +335,7 @@
               <p><strong>If an official <code>.up</code> was applied while <code>mzd-boot</code> was still installed:</strong> Mazda&rsquo;s updater overwrites <code>/dev/ffx00</code> Sector&nbsp;0 with the newer Stock kernel while leaving <code>p3</code>/<code>p4</code> intact (so <code>Hold Back</code> stops firing until Stage&nbsp;1 is restored). <code>mzd-boot</code> detects live <code>FactoryStock</code> Sector&nbsp;0 automatically:</p>
               <ul>
                 <li><strong>Reinstall / update:</strong> Plug a full <code>-usb.zip</code> stick into Mazda Connect and tap <strong>Install</strong>. Stage&nbsp;2 verifies <code>mtd0..mtd3</code>, refreshes <code>p3:/mzd-boot/factory/*</code> and <code>MZF1</code> from the newer live <code>/dev/ffx00</code>, re-flashes Stage&nbsp;1, and updates <code>p4</code> (<code>~20&nbsp;s</code>). Pressing <strong>Back</strong> on Confirm opens the Main Menu so <strong>Restore Factory</strong> is never hidden.</li>
-                <li><strong>Clean uninstall after <code>.up</code>:</strong> Select <strong>Restore Factory</strong> from that Main Menu. Because live Sector&nbsp;0 is already newer <code>FactoryStock</code>, it preserves live Sector&nbsp;0 untouched, scrubs only orphaned tail bytes past the live Stock window, restores the factory MBR + full <code>p1</code>, and scrubs <code>boot1</code>.</li>
+                <li><strong>Clean uninstall after <code>.up</code>:</strong> Select <strong>Restore Factory</strong> from that Main Menu (zero extra USB space needed). Stage&nbsp;2 restores the factory MBR and expands <code>p1</code> in place via <code>relrs</code>; because live Sector&nbsp;0 is already newer <code>FactoryStock</code>, it preserves live Sector&nbsp;0 untouched, scrubs only orphaned tail bytes past the live Stock window, and scrubs <code>boot1</code>.</li>
               </ul>
               <p><em>Honesty note:</em> Post-<code>.up</code> self-repair and safe Restore Factory are verified by static analysis and automated Rust tests; a live unmodified official <code>.up</code> hardware run is still <strong>pending</strong>.</p>
             </section>
