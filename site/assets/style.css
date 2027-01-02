@@ -523,6 +523,12 @@ pre code {
   color: var(--text-strong);
 }
 
+@media (max-width: 900px) {
+  .topbar-meta a {
+    display: none;
+  }
+}
+
 @media (max-width: 720px) {
   .topbar-inner {
     padding: 0 18px;
@@ -571,19 +577,18 @@ pre code {
   .brand-title {
     font-size: 15px;
   }
-  .topbar-meta a {
-    display: none;
-  }
   .nav-pills {
     order: 3;
     width: 100%;
+    min-width: 0;
     justify-content: center;
   }
   .nav-pill {
     flex: 1 1 auto;
+    min-width: 0;
     text-align: center;
-    padding: 5px 10px;
-    font-size: 12.5px;
+    padding: 5px 6px;
+    font-size: 12px;
   }
   .theme-toggle span {
     display: none;
