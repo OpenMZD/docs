@@ -11,6 +11,7 @@
 <p align="center">
   <a href="https://openmzd.github.io/docs/">Docs</a> ·
   <a href="https://openmzd.github.io/docs/getting-started/">Getting Started</a> ·
+  <a href="https://openmzd.github.io/docs/cheatsheet/">mzd-kit Cheat Sheet</a> ·
   <a href="https://openmzd.github.io/docs/bench-setup/">Wire a Mazda bench</a> ·
   <a href="https://github.com/orgs/OpenMZD/discussions">Discussions</a> ·
   <a href="https://discord.gg/kSDvCh2GH">Discord</a>

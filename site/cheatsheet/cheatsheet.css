@@ -1,0 +1,41 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+/* Page-specific styles for the mzd-kit Cheat Sheet & OS Quickstart. */
+
+.step-grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.cs-code {
+  margin-top: 12px;
+}
+
+.cs-code-lead {
+  margin: 0 0 16px;
+}
+
+.guide-card pre {
+  margin-top: 10px;
+}
+
+.cs-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cs-slot {
+  border-style: dashed;
+  border-color: var(--border-strong);
+  background: var(--bg-subtle);
+}
+
+.cs-muted {
+  color: var(--dim);
+  font-size: 13px;
+}
+
+@media (max-width: 780px) {
+  .step-grid-3 {
+    grid-template-columns: 1fr;
+  }
+}

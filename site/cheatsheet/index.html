@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>mzd-kit Cheat Sheet &amp; OS Quickstart &middot; OpenMZD Docs</title>
+  <meta name="description" content="Plain-English cheat sheet for mzd-kit v0.6.0 on Gen-1 Mazda Connect: FAT32 USB stick magic files, built-in services, persisted paths, /tmp logs, mzdctl debugging, and a 3-step custom OS quickstart in Rust or C.">
+  <link rel="icon" type="image/svg+xml" href="../assets/openmzd-monogram.svg">
+  <script>try{if(localStorage.getItem('openmzd-theme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(_){}</script>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../getting-started/guide.css">
+  <link rel="stylesheet" href="cheatsheet.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../">
+        <img class="brand-icon" src="../assets/openmzd-monogram.svg" alt="" width="30" height="30">
+        <span class="brand-title">OpenMZD</span>
+        <span class="brand-sub">Docs</span>
+      </a>
+
+      <nav class="nav-pills" aria-label="Primary documentation">
+        <a class="nav-pill" href="../">Overview</a>
+        <a class="nav-pill" href="../getting-started/">Getting Started</a>
+        <a class="nav-pill active" href="./" aria-current="page">Cheat Sheet</a>
+        <a class="nav-pill" href="../bench-setup/">Bench Setup</a>
+      </nav>
+
+      <div class="topbar-meta">
+        <a href="https://discord.gg/kSDvCh2GH" target="_blank" rel="noopener">Discord</a>
+        <a href="https://github.com/orgs/OpenMZD/discussions" target="_blank" rel="noopener">Discussions</a>
+        <a href="https://github.com/OpenMZD" target="_blank" rel="noopener">GitHub</a>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to light theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
+          </svg>
+          <span class="theme-label">Light</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="page-main">
+    <div class="guide-wrap">
+      <div class="guide-crumb"><a href="../">&larr; OpenMZD Docs</a> / mzd-kit Cheat Sheet</div>
+
+      <h1>mzd-kit Cheat Sheet &amp; OS Quickstart</h1>
+
+      <div class="guide-body">
+        <p class="guide-intro">Everything <code>mzd-kit v0.6.0</code> gives every Gen-1 Mazda Connect OS out of the box &mdash; in one scannable page. USB magic files, built-in services, persisted paths, live debugging commands, and a 3-step custom OS quickstart in Rust or C.</p>
+
+        <nav class="guide-jumps" aria-label="Cheat sheet sections">
+          <a href="#usb-stick">USB stick cheat sheet</a>
+          <a href="#built-in">Built-in features</a>
+          <a href="#paths-and-cli">Storage, logs &amp; CLI</a>
+          <a href="#quickstart">3-step OS quickstart</a>
+          <a href="#whats-next">Coming in v0.7.0</a>
+        </nav>
+
+        <!-- 01. USB STICK CHEAT SHEET -->
+        <section id="usb-stick" class="guide-section">
+          <div class="guide-section-head"><span class="step-badge">01</span><h2>USB stick cheat sheet</h2></div>
+          <p>Format any reliable thumb drive as <strong>FAT32 (MBR)</strong> with at least <strong>256&nbsp;MiB free</strong>, and put files directly at the top level (root). Here is every magic file <code>mzd-kit v0.6.0</code> recognizes:</p>
+
+          <div class="table-scroll">
+            <table class="guide-table" aria-label="FAT32 USB stick magic files recognized by mzd-kit v0.6.0">
+              <thead>
+                <tr>
+                  <th scope="col">At USB Root</th>
+                  <th scope="col">What It Is</th>
+                  <th scope="col">What Happens When You Plug It In</th>
+                  <th scope="col">Internal Flash Writes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row"><code>&lt;name&gt;.mzd</code><br><span class="cs-muted">Do not unzip</span></th>
+                  <td>Single-file OS bundle (<code>manifest.toml</code> schema v2)</td>
+                  <td><strong>While parked in a running <code>mzd-kit</code> OS:</strong> opens a 1-screen Commander popup (<code>Cancel</code> &middot; <code>Try Once</code> &middot; <code>Install</code>).<br><strong>Inside <code>Hold Back</code> Boot Menu:</strong> adds <code>Try &lt;Name&gt; Once</code> and <code>Install &lt;Name&gt;</code> live (supports multiple <code>.mzd</code> files).</td>
+                  <td><strong>Try Once:</strong> <code>0&nbsp;B</code><br><strong>Update / Switch:</strong> <code>~10&ndash;25&nbsp;s</code> atomic swap on <code>p4</code></td>
+                </tr>
+                <tr>
+                  <th scope="row">Extracted <code>-usb.zip</code><br><span class="cs-muted"><code>mzd-bootstrap/</code>, <code>tweaks.sh</code>, <code>jci-autoupdate</code>, <code>$(...).up</code>, + <code>&lt;name&gt;.mzd</code></span></th>
+                  <td>Universal Stock Mazda Connect bootstrapper + bundle</td>
+                  <td><strong>On unmodified Stock Mazda Connect</strong> (<code>74.00.324A</code>, <code>74.00.333A</code>, <code>70.00.367A</code>): opens Mazda&rsquo;s native 3-button prompt (<code>Cancel</code> &middot; <code>Try Once</code> &middot; <code>Install</code>) with zero edits to Stock&rsquo;s filesystem. Also works on installed cars.</td>
+                  <td><strong>Try Once:</strong> <code>0&nbsp;B</code><br><strong>First Install:</strong> <code>~1&nbsp;min</code> (<code>53.4&nbsp;s</code> measured on NA)</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>MZD_DRIVE_DIAG</code><br><span class="cs-muted">Empty <strong>file</strong>, not a folder</span></th>
+                  <td>0-byte regular file (also works on a writable dash SD card)</td>
+                  <td>Arms the zero-secret Flight Recorder (<code>mzd-diag</code> + Stage&nbsp;2 <code>mzd-boot</code>). Writes drive logs into <code>mzd-drive-logs/boot-NNN/</code> and mirrors the current drive in <code>mzd-drive-logs/latest/</code> (plus <code>mzd-drive-logs/mzd-boot.log</code>). Pull USB after driving to debug.</td>
+                  <td><code>0&nbsp;B</code> internal (writes logs to USB/SD only)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="guide-grid-2 guide-grid-gap">
+            <div class="callout callout-warn callout-lead">
+              <strong><code>MZD_DRIVE_DIAG</code> must be an empty file, not a folder:</strong> Create it with <code>touch MZD_DRIVE_DIAG</code> (or pass <code>--diag</code> to <code>mzd-bootstrap stage-usb</code>). Both <code>mzd-diag</code> and <code>mzd-boot</code> ignore directories and symlinks with zero writes.
+            </div>
+            <div class="callout callout-lead">
+              <strong>Need factory backup or restore? No USB needed:</strong> Older pre-<code>v0.6.0</code> builds used a USB <code>MZD_RECOVERY/</code> folder; <code>v0.6.0</code> retired it. Your car&rsquo;s factory backups live internally on kernel-RO <code>mmcblk0p3</code> &mdash; just <strong>Hold <code>Back</code> while booting &rarr; Restore Factory</strong> (<code>~40&nbsp;s</code>, 0 bytes different, zero USB required).
+            </div>
+          </div>
+        </section>
+
+        <!-- 02. BUILT-IN FEATURES -->
+        <section id="built-in" class="guide-section">
+          <div class="guide-section-head"><span class="step-badge">02</span><h2>What <code>mzd-kit</code> gives every OS out of the box</h2></div>
+          <p><code>mzd-kit</code> keeps the boot/USB boundary unbrickable and gives you full Linux root freedom above it (no sandbox, no <code>[permissions]</code> wall). Start with safe defaults, or opt out explicitly whenever you want full control.</p>
+
+          <div class="guide-grid-2">
+            <section class="guide-card">
+              <span class="pill-tag pill-ok">PID-1 Supervision</span>
+              <h3>Declarative services (<code>mzd-init</code>)</h3>
+              <p>Drop TOML manifests under <code>etc/mzd/services.d/*.toml</code> inside your <code>[guest] rootfs</code> and <code>mzd-init</code> supervises them automatically &mdash; zero shell scripts.</p>
+              <ul>
+                <li>Creates <code>[[dirs]]</code> (quarantined outside <code>/run/mzd/</code>) and waits for <code>wait_for</code> tokens (<code>wlan_mac</code>, <code>wifi_channel</code>, <code>wifi_psk</code>, <code>bt_alias</code>, <code>wifi_ssid</code>, <code>bt_adapter_mac</code>, or any <code>/path</code>).</li>
+                <li>Expands <code>{bt_alias}</code> / <code>{wifi_*}</code> / <code>{wlan_mac}</code> templates, caps logs (<code>log_file</code>, <code>max_log_bytes</code>), and handles <code>restart = &quot;always&quot;</code> or <code>&quot;oneshot&quot;</code>.</li>
+                <li><code>mzd-diag</code> automatically collects any declared <code>/tmp/*.log</code> sidecar log, and <code>mzd-pack verify --strict-consumer</code> validates every manifest at build time.</li>
+              </ul>
+            </section>
+
+            <section class="guide-card">
+              <span class="pill-tag pill-info">Rust or C11/C++17</span>
+              <h3>Zero-JSON binary HAL (<code>/run/mzd/*</code>)</h3>
+              <p>Identical little-endian C-ABI shared 1:1 between Rust (<code>mzd-protocol</code>, <code>mzd-display</code>, <code>mzd-dmabuf-egl</code>) and single-header C11 (<code>sdk/include/mzd.h</code>).</p>
+              <ul>
+                <li><code>/run/mzd/state.shm</code> &mdash; 64-byte seqlock (<code>&lt; 50&nbsp;ns</code>): reverse, speed, gear, 12&nbsp;V battery, volume, brightness, flags.</li>
+                <li><code>/run/mzd/input.sock</code> &mdash; 16-byte Commander knob, buttons &amp; 100&nbsp;Hz 4-finger touch (<code>&lt; 5&nbsp;&micro;s</code>).</li>
+                <li><code>/run/mzd/hal.sock</code> &mdash; binary commands/events with honest ACKs; plus zero-copy DMABUF <code>camera.sock</code>, <code>video.sock</code> &amp; H.264 <code>vpu-stream.sock</code>.</li>
+                <li><code>mzdd</code> is optional: set <code>[runtime] mzdd = false</code> to drive hardware directly via <code>libmzd</code>.</li>
+              </ul>
+            </section>
+
+            <section class="guide-card">
+              <span class="pill-tag pill-accent">FMVSS 111 Default + Opt-Out</span>
+              <h3>Automatic backup camera</h3>
+              <p><strong>Safe default (<code>CAP_REVERSE_RENDER = 0</code>):</strong> Zero camera code required. On Reverse, <code>mzdd</code> sends <code>EvtYieldDrmMaster</code>, waits up to <code>150&nbsp;ms</code> for <code>CmdDrmYielded</code>, shows live progressive rear video on the 7&Prime; screen, and hands display control back on exit (<code>CooperativeDrmYield</code> does this in ~10 lines).</p>
+              <p><strong>True opt-out (<code>CAP_REVERSE_RENDER = 1</code>):</strong> Render your own Reverse UI from zero-copy <code>/run/mzd/camera.sock</code> DMABUFs. <code>mzdd</code> stays completely out of DRM &mdash; even if your app crashes &mdash; while keeping <code>REVERSE_ACTIVE</code>, <code>EvtReverse</code>, and camera warm-up active.</p>
+            </section>
+
+            <section class="guide-card">
+              <span class="pill-tag pill-ok">Hardware Guardrails</span>
+              <h3>Watchdogs, display, radio &amp; shutdown</h3>
+              <ul>
+                <li><strong>Hardware watchdogs:</strong> <code>mzdd</code> feeds Renesas VIP (<code>0x0030</code>) + <code>400&nbsp;ms</code> <code>DO_WDI</code> so the car never resets your OS mid-drive.</li>
+                <li><strong>Day/night &amp; audio polish:</strong> Stock LVDS brightness curves, filtered Bose/TAU amp boot bursts, and music-only mute that preserves nav/call audio.</li>
+                <li><strong>Parked USB prompt &amp; clean ACC-OFF:</strong> Built-in parked USB popup (<code>GUEST_CAP_BOOT_UI = 0</code>, opt-outable with <code>1</code>) and <code>EvtShutdownRequested</code> before the <code>~410&nbsp;ms</code> ACC-OFF rail drop (flush settings &amp; reply <code>CmdPowerdownReady</code> within <code>250&nbsp;ms</code>).</li>
+                <li><strong>Built-in Wi-Fi &amp; Bluetooth:</strong> <code>mzd-init</code> and <code>mzd-net</code> bring up 2.4&nbsp;GHz-only <code>wlan0</code> (<code>WL1285Q</code>) and BlueZ; optional 5&nbsp;GHz USB Wi-Fi dongles appear as <code>wlan1</code>.</li>
+              </ul>
+            </section>
+
+            <section class="guide-card">
+              <span class="pill-tag pill-info">Zero Spare Hardware</span>
+              <h3>Laptop simulator (<code>mzd-vm</code>)</h3>
+              <p>Test your OS natively on macOS (Cocoa), Linux (Wayland-only, zero X11), or Windows before ever walking out to your car.</p>
+              <ul>
+                <li>Interactive <code>800&times;480</code> window (<code>--gui</code>): touch, Commander/Volume dials, Reverse, Night mode, ACC power, and instant PNG screenshots.</li>
+                <li>Headless scripting (<code>--script ... --exit-after-script --screenshot-on-end out.png</code>) for CI and visual checks, backed by the same <code>mzdd-core</code> engine as real hardware.</li>
+              </ul>
+            </section>
+
+            <section class="guide-card">
+              <span class="pill-tag pill-ok">Zero Kernel Compiles</span>
+              <h3><code>~240&nbsp;ms</code> OS packer (<code>mzd-pack</code>)</h3>
+              <p>Download prebuilt <code>mzd-kit-base-0.6.0.tar.zst</code> (and optional layers like <code>cprxd-layer-0.4.9.tar.zst</code>) &mdash; never build a Linux kernel.</p>
+              <ul>
+                <li><code>mzd-pack pack</code> merges your ARMv7 binary, <code>[guest] rootfs</code>, <code>assets</code>, and <code>[[layers]]</code> into a SHA-256-verified <code>.mzd</code> bundle in <code>~240&nbsp;ms</code> (<code>&lt; 1&nbsp;s</code>) via built-in Rust <code>zstd</code>.</li>
+                <li>Keep your OS <code>&le; 192&nbsp;MiB</code> so live <code>os/</code> and atomic-update <code>os.next/</code> fit cleanly across EU (<code>512&nbsp;MiB</code> <code>p4</code>), 4A (<code>812&nbsp;MiB</code>), and NA (<code>1,968&nbsp;MiB</code>) cars.</li>
+              </ul>
+            </section>
+          </div>
+
+          <details class="guide-detail">
+            <summary>Example declarative sidecar manifest (<code>rootfs/etc/mzd/services.d/my-helper.toml</code>)</summary>
+            <pre><code>[service]
+name = "my-helper"
+exec = "/usr/bin/my-helper"
+args = ["--ssid", "{wifi_ssid}", "--alias", "{bt_alias}"]
+log_file = "/tmp/my-helper.log"
+max_log_bytes = 4194304
+restart = "always"
+wait_for = ["wlan_mac", "bt_alias"]
+
+[[dirs]]
+path = "/var/lib/mzd/sidecars/my-helper"
+mode = "0700"
+skip_if_mode_matches = true</code></pre>
+            <p>Full real-world reference (Wireless CarPlay): <a href="https://github.com/OpenMZD/mzd-kit/blob/main/bsp/mazda-gen1/layers/cprxd/etc/mzd/services.d/cprxd.toml" target="_blank" rel="noopener"><code>bsp/mazda-gen1/layers/cprxd/etc/mzd/services.d/cprxd.toml</code> &nearr;</a>.</p>
+          </details>
+        </section>
+
+        <!-- 03. STORAGE, LOGS & CLI -->
+        <section id="paths-and-cli" class="guide-section">
+          <div class="guide-section-head"><span class="step-badge">03</span><h2>Persisted storage, <code>/tmp</code> logs &amp; debugging CLI</h2></div>
+          <p>On installed cars, your OS rootfs (<code>p4:/mzd-boot/os/rootfs</code>) mounts <strong>read-only (<code>ro</code>)</strong> while driving so sudden key-offs cannot corrupt it. Live-USB <strong>Try Once</strong> is 100% RAM-only (zero eMMC writes). On <code>v0.6.0</code>, <strong>only the exact paths below</strong> persist across reboots; everything else in <code>/tmp</code>, <code>/run</code>, and <code>/var</code> is RAM <code>tmpfs</code>.</p>
+
+          <div class="table-scroll">
+            <table class="guide-table" aria-label="Persisted mmcblk0p4 bind mounts in mzd-kit v0.6.0">
+              <thead>
+                <tr>
+                  <th scope="col">On-Car Path</th>
+                  <th scope="col">Backed By (<code>mmcblk0p4</code>)</th>
+                  <th scope="col">What Belongs Here</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row"><code>/var/lib/mzd/guest/&lt;id&gt;/</code><br><span class="cs-muted">exported as <code>$MZD_GUEST_DIR</code></span></th>
+                  <td><code>p4:/mzd-boot/persist/mzd/guest/&lt;id&gt;</code></td>
+                  <td>Your OS&rsquo;s small user preferences (write atomically only on user change; avoid frequent writes to protect soldered eMMC).</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>/var/lib/mzd/sidecars/&lt;name&gt;/</code></th>
+                  <td><code>p4:/mzd-boot/persist/mzd/sidecars/&lt;name&gt;</code></td>
+                  <td>Persistent state for declarative sidecar daemons (e.g. <code>cprxd</code>).</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>/var/lib/mzd/system/</code></th>
+                  <td><code>p4:/mzd-boot/persist/mzd/system</code></td>
+                  <td>Platform hardware preferences (<code>hw-prefs.cfg</code>) and DHCP leases.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>/var/lib/bluetooth/</code></th>
+                  <td><code>p4:/mzd-boot/persist/bluetooth</code></td>
+                  <td>BlueZ Bluetooth phone pairings.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>/var/cache/mesa-shader-cache/</code></th>
+                  <td><code>p4:/mzd-boot/persist/shaders</code></td>
+                  <td>Mesa <code>24.0.9</code> GPU shader cache &mdash; staged RO into <code>/tmp/mesa-shader-cache</code> (<code>32&nbsp;MiB</code> tmpfs) at boot and synced back only when new shaders compile (<strong>0 eMMC shader writes on Boot #2+</strong>).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="cs-muted">Note: Existing Greenlight installs also retain <code>/var/lib/greenlight/carplay</code> for prior CarPlay pairing compatibility; new sidecars should use <code>/var/lib/mzd/sidecars/&lt;name&gt;/</code>. Put bulky logs, offline maps, or databases on a removable SD card or USB drive.</p>
+
+          <div class="guide-grid-2 guide-grid-gap">
+            <section class="guide-card">
+              <span class="pill-tag pill-ok">On-Car &amp; Simulator CLI</span>
+              <h3><code>mzdctl</code> quick commands</h3>
+              <p>Inspect live car state, stream events, or trigger hardware controls directly from the car shell &mdash; or pass <code>-r &quot;$MZD_RUN_DIR&quot;</code> against <code>mzd-vm</code> on your laptop:</p>
+              <pre><code>mzdctl status              # &lt; 50 ns state.shm snapshot (add --json)
+mzdctl watch               # live hal.sock + input.sock stream
+mzdctl watch --input-only  # Commander knob, buttons &amp; touch only
+mzdctl diag                # dump mzdd 64 KiB flight recorder
+mzdctl bt info             # inspect BlueZ adapter &amp; paired phones
+mzdctl brightness 70       # test backlight % (or: theme day|night|auto)
+mzdctl vol 24              # test volume (also: mute, eq, tune, seek)
+mzdctl enter-boot-menu     # reboot to Hold Back menu (parked)
+mzdctl reboot-stock        # one-shot boot to Stock (parked)</code></pre>
+            </section>
+
+            <section class="guide-card">
+              <span class="pill-tag pill-info">Logs &amp; Flight Recorder</span>
+              <h3><code>/tmp/*.log</code> &amp; <code>mzd-diag</code></h3>
+              <p><code>mzd-init</code> writes bounded (<code>4&nbsp;MiB</code> default) logs to RAM under <code>/tmp/</code>:</p>
+              <ul>
+                <li><strong>Your OS:</strong> <code>/tmp/mzd-guest.log</code> (stdout &amp; stderr)</li>
+                <li><strong>Platform daemons:</strong> <code>/tmp/mzdd.log</code>, <code>/tmp/init.log</code>, <code>/tmp/boot-stages.log</code>, <code>/tmp/v4l2_cam.log</code>, <code>/tmp/vpu-daemon.log</code>, <code>/tmp/mzd-net.log</code>, <code>/tmp/bluetoothd.log</code>, <code>/tmp/hostapd.log</code>, <code>/tmp/drive-diag.log</code>, <code>/tmp/mzdd-flight-recorder.txt</code></li>
+                <li><strong>Your sidecars:</strong> any <code>/tmp/*.log</code> set via <code>[service] log_file</code></li>
+              </ul>
+              <p><code>mzd-diag --auto-scan</code> runs automatically and flushes all of the above (plus <code>dmesg.txt</code>, <code>telemetry.jsonl</code>, <code>wifi-1hz.jsonl</code>, <code>drive-diag-mzdctl.txt</code>, and <code>prev-shutdown/</code>) whenever a USB/SD card has an empty <code>MZD_DRIVE_DIAG</code> file. Need a manual snapshot on-device? Run <code>mzd-diag --dir /mnt/usb --once</code>.</p>
+            </section>
+          </div>
+        </section>
+
+        <!-- 04. 3-STEP CUSTOM OS QUICKSTART -->
+        <section id="quickstart" class="guide-section">
+          <div class="guide-section-head"><span class="step-badge">04</span><h2>3-step custom OS quickstart (Rust or C)</h2></div>
+          <p>Install the four host CLI tools once from crates.io (requires Rust <code>&ge; 1.88</code>; Guest SDK crates target MSRV <code>1.75</code>):</p>
+
+          <pre class="cs-code-lead"><code>cargo install mzd-vm mzd-check mzd-pack mzd-bootstrap</code></pre>
+
+          <ol class="step-grid step-grid-3">
+            <li><strong>Simulate on your laptop</strong><span>Run your Rust or C11 app in <code>mzd-vm --gui</code> with simulated knobs, touch, Reverse camera, and night mode.</span></li>
+            <li><strong>Cross-compile &amp; pack</strong><span>Build ARMv7 (<code>glibc &le; 2.34</code>), pass <code>mzd-check</code>, and pack a single-file <code>.mzd</code> bundle in <code>&lt; 1&nbsp;s</code>.</span></li>
+            <li><strong>Try Once &rarr; Install &rarr; Restore</strong><span>Boot from USB with <code>0&nbsp;B</code> written, install for <code>~3.15&nbsp;s</code> boots, or <strong>Hold <code>Back</code></strong> for recovery &amp; zero-USB Restore Factory.</span></li>
+          </ol>
+
+          <div class="cs-stack">
+            <div class="guide-grid-2">
+              <section class="guide-card">
+                <span class="pill-tag pill-ok">Step 1A &middot; Rust</span>
+                <h3>Build &amp; simulate in Rust</h3>
+                <p>Add <code>mzd-protocol = &quot;0.6&quot;</code> and <code>mzd-display = &quot;0.6&quot;</code> to <code>Cargo.toml</code> (or clone <code>mzd-kit</code> and run the <a href="https://github.com/OpenMZD/mzd-kit/tree/main/sdk/templates/hello-cmu" target="_blank" rel="noopener"><code>hello-cmu</code></a> / <a href="https://github.com/OpenMZD/mzd-kit/tree/main/sdk/templates/hello-gles2" target="_blank" rel="noopener"><code>hello-gles2</code></a> starters):</p>
+                <pre><code># Interactive 800x480 GUI simulator
+mzd-vm run --gui -- cargo run -p hello-cmu
+
+# Headless live PROTOCOL_V1 + Reverse check
+mzd-vm run -- /bin/sh -c \
+  'mzd-check live --test-sim-interlocks'</code></pre>
+              </section>
+
+              <section class="guide-card">
+                <span class="pill-tag pill-info">Step 1B &middot; C11</span>
+                <h3>Build &amp; simulate in C (<code>mzd.h</code>)</h3>
+                <p>Include single-header <a href="https://github.com/OpenMZD/mzd-kit/blob/main/sdk/include/mzd.h" target="_blank" rel="noopener"><code>sdk/include/mzd.h</code></a> with zero runtime deps (uses <code>$MZD_SIM_DISPLAY_SHM</code> in <code>mzd-vm</code>; open <code>$MZD_DRM_DEVICE</code> on real hardware &mdash; never hardcode <code>/dev/dri/card0</code>):</p>
+                <pre><code># Compile C11 starter on macOS or Linux
+cc -std=c11 -Wall -Wextra -Werror -Wpedantic \
+  -I sdk/include sdk/templates/hello-cmu/c/hello_cmu.c \
+  -o hello-cmu-c
+
+# Run inside the native 800x480 GUI simulator
+mzd-vm run --gui -- ./hello-cmu-c</code></pre>
+              </section>
+            </div>
+
+            <section class="guide-card">
+              <span class="pill-tag pill-accent">Step 2 &middot; Cross-Compile &amp; Pack</span>
+              <h3>Build ARMv7 (<code>glibc &le; 2.34</code>) &amp; pack <code>.mzd</code> + <code>-usb.zip</code></h3>
+              <p>Download <code>mzd-kit-base-0.6.0.tar.zst</code> from <a href="https://github.com/OpenMZD/mzd-kit/releases/latest" target="_blank" rel="noopener"><code>mzd-kit</code> Releases &nearr;</a>, cross-compile in Debian 11 (<code>glibc 2.31</code>), check ABI, and pack:</p>
+              <pre><code># 1. Cross-compile ARMv7 hard-float (for C11, run arm-linux-gnueabihf-gcc inside the same container)
+docker run --rm -v "$PWD:/work" -w /work \
+  -e CARGO_TARGET_ARMV7_UNKNOWN_LINUX_GNUEABIHF_LINKER=arm-linux-gnueabihf-gcc \
+  rust:1-bullseye sh -ec '
+    apt-get update -qq &amp;&amp; apt-get install -y -qq --no-install-recommends \
+      gcc-arm-linux-gnueabihf libc6-dev-armhf-cross &gt;/dev/null &amp;&amp;
+    rustup target add armv7-unknown-linux-gnueabihf &amp;&amp;
+    cargo build --release --target armv7-unknown-linux-gnueabihf
+  '
+
+# 2. Check ARMv7 ABI &amp; pin mzd-kit-base-0.6.0.tar.zst
+mzd-check elf target/armv7-unknown-linux-gnueabihf/release/my-os --max-glibc 2.34
+mzd-pack lock --base mzd-kit-base-0.6.0.tar.zst --kit-version 0.6.0 --out mzd-kit.lock
+
+# 3. Pack single-file .mzd (~240 ms / &lt; 1 s) &amp; verify
+mzd-pack pack --guest mzd-guest.toml --lock mzd-kit.lock \
+  --base mzd-kit-base-0.6.0.tar.zst \
+  --binary target/armv7-unknown-linux-gnueabihf/release/my-os \
+  --out dist/my-os.mzd
+mzd-pack verify --strict-consumer --bundle dist/my-os.mzd
+
+# 4. Stage universal FAT32 -usb.zip for unmodified Stock cars (add --diag for MZD_DRIVE_DIAG)
+mzd-pack extract-bootstrap --base mzd-kit-base-0.6.0.tar.zst --out dist/mzd-bootstrap
+mzd-bootstrap stage-usb --bin dist/mzd-bootstrap --bundle dist/my-os.mzd --out dist/my-os-usb.zip</code></pre>
+              <details class="guide-detail">
+                <summary>Minimal <code>mzd-guest.toml</code> example</summary>
+                <pre><code>[guest]
+id = "my-os"
+name = "My Car OS"
+version = "0.1.0"
+entrypoint = "/usr/bin/my-os"
+binary = "target/armv7-unknown-linux-gnueabihf/release/my-os"
+# rootfs = "rootfs"  # optional overlay dir (e.g. etc/mzd/services.d/*.toml)
+
+[runtime]
+protocol_version = 1
+# mzdd = true  # default; set false to disable mzdd and use libmzd directly
+
+[display]
+width = 800
+height = 480
+refresh_hz = 60
+drm_required = true</code></pre>
+              </details>
+            </section>
+
+            <section class="guide-card">
+              <span class="pill-tag pill-ok">Step 3 &middot; On Your Mazda</span>
+              <h3>Try Once &rarr; Install &rarr; Restore Factory</h3>
+              <ul>
+                <li><strong>Try Once (<code>0&nbsp;B</code> written):</strong> Unzip <code>dist/my-os-usb.zip</code> directly to a FAT32 USB root (or copy just <code>dist/my-os.mzd</code> if <code>mzd-boot</code> is already installed), plug into your parked Mazda, and choose <strong>Try Once</strong> (<code>~12&nbsp;s</code> boot into RAM). Unplug and restart to return to Stock untouched.</li>
+                <li><strong>Install (<code>~3.15&nbsp;s</code> daily boot):</strong> Choose <strong>Install</strong> (<code>~1&nbsp;min</code> first time via <code>relrs</code> in-place shrink; <code>~10&ndash;25&nbsp;s</code> for future updates with zero Stock writes). Fresh builds boot under automatic 3-strike trial fallback to Stock.</li>
+                <li><strong>Recovery &amp; Restore Factory anytime:</strong> <strong>Hold <code>Back</code> while booting</strong> (or hold <code>Back + Nav + Mute</code> for 10&nbsp;s to hard-reset, then hold <code>Back</code>) to open the Commander-only, ghost-touch-immune <code>mzd-boot</code> menu. Press <strong>&#9733; Favorites</strong> to pick your default OS, or choose <strong>Restore Factory</strong> (<code>~40&nbsp;s</code>, <strong>zero USB needed</strong>, 0 bytes different).</li>
+              </ul>
+            </section>
+          </div>
+        </section>
+
+        <!-- 05. COMING IN v0.7.0 -->
+        <section id="whats-next" class="guide-section">
+          <div class="guide-section-head"><span class="step-badge">05</span><h2>Coming next (not yet in <code>v0.6.0</code>)</h2></div>
+
+          <section class="guide-card cs-slot">
+            <span class="pill-tag pill-warn">Planned &middot; mzd-kit v0.7.0</span>
+            <h3>Reserved slot for upcoming developer workflows</h3>
+            <p>Everything above works on <code>mzd-kit v0.6.0</code> today. Once <code>v0.7.0</code> ships on <code>main</code>, we will add live documentation here for:</p>
+            <ul>
+              <li><strong>USB rootfs overlay (<code>MZD_ROOTFS/</code>):</strong> Drop-in file iteration from USB without repacking <code>.mzd</code>.</li>
+              <li><strong>Built-in OpenSSH &amp; broader <code>/var/lib</code> persistence:</strong> Out-of-the-box SSH access and expanded persistent storage on <code>mmcblk0p4</code>.</li>
+            </ul>
+          </section>
+
+          <details class="guide-detail">
+            <summary>Deep engineering &amp; SDK references in <code>OpenMZD/mzd-kit</code></summary>
+            <ul>
+              <li><a href="https://github.com/OpenMZD/mzd-kit/blob/main/docs/BUILD_AN_OS.md" target="_blank" rel="noopener"><code>docs/BUILD_AN_OS.md</code> &nearr;</a> &mdash; Full <code>mzd-guest.toml</code> schema, <code>mzd-vm --script</code> DSL, and <code>mzd-check elf</code> rules.</li>
+              <li><a href="https://github.com/OpenMZD/mzd-kit/blob/main/docs/CAPABILITIES.md" target="_blank" rel="noopener"><code>docs/CAPABILITIES.md</code> &nearr;</a> &mdash; Plain-English car capability catalog with honest verification tiers (car / bench / sim).</li>
+              <li><a href="https://github.com/OpenMZD/mzd-kit/blob/main/docs/PROTOCOL_V1.md" target="_blank" rel="noopener"><code>docs/PROTOCOL_V1.md</code> &nearr;</a> &amp; <a href="https://github.com/OpenMZD/mzd-kit/blob/main/sdk/include/mzd.h" target="_blank" rel="noopener"><code>sdk/include/mzd.h</code> &nearr;</a> &mdash; Exact binary <code>/run/mzd/*</code> wire specification and C11 header.</li>
+              <li><a href="https://github.com/OpenMZD/mzd-kit/blob/main/docs/RUST_SDK.md" target="_blank" rel="noopener"><code>docs/RUST_SDK.md</code> &nearr;</a> &mdash; Compiler-synced Rust SDK reference for <code>mzd-protocol</code>, <code>mzd-display</code>, and <code>mzd-dmabuf-egl</code>.</li>
+              <li><a href="https://github.com/OpenMZD/mzd-kit/blob/main/docs/HARDWARE_GUIDANCE.md" target="_blank" rel="noopener"><code>docs/HARDWARE_GUIDANCE.md</code> &nearr;</a> &mdash; Soldered eMMC stewardship, <code>1970</code> clock/TLS traps, GC2000 60&nbsp;fps budget, and safety opt-outs.</li>
+              <li><a href="https://github.com/OpenMZD/mzd-kit/blob/main/docs/MZD_BOOT_GUIDE.md" target="_blank" rel="noopener"><code>docs/MZD_BOOT_GUIDE.md</code> &nearr;</a> &mdash; Day-to-day bootloader controls, <code>&#9733;</code> default toggle, and power-cut safety.</li>
+            </ul>
+          </details>
+
+          <div class="guide-next-row">
+            <a class="cta-link" href="../getting-started/">&larr; Getting Started: Install, Upgrade &amp; Recovery</a>
+            <a class="cta-link" href="../bench-setup/">Building a desk test bench? Wire a Mazda bench &rarr;</a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span class="footer-brand">
+        <img src="../assets/openmzd-monogram.svg" alt="" width="20" height="20">
+        <span>OpenMZD &middot; GNU GPL-3.0-or-later</span>
+      </span>
+      <div class="footer-links">
+        <a href="../">Overview</a>
+        <a href="../getting-started/">Getting Started</a>
+        <a href="./">Cheat Sheet</a>
+        <a href="../bench-setup/">Bench Setup</a>
+        <a href="https://discord.gg/kSDvCh2GH" target="_blank" rel="noopener">Discord</a>
+        <a href="https://github.com/orgs/OpenMZD/discussions" target="_blank" rel="noopener">Discussions</a>
+        <a href="https://github.com/OpenMZD/docs" target="_blank" rel="noopener">Source</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/theme.js"></script>
+</body>
+</html>
