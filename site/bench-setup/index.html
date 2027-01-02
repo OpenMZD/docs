@@ -24,10 +24,12 @@
 
       <nav class="nav-pills" aria-label="Primary documentation">
         <a class="nav-pill" href="../">Overview</a>
+        <a class="nav-pill" href="../getting-started/">Getting Started</a>
         <a class="nav-pill active" href="./" aria-current="page">Bench Setup</a>
       </nav>
 
       <div class="topbar-meta">
+        <a href="https://discord.gg/kSDvCh2GH" target="_blank" rel="noopener">Discord</a>
         <a href="https://github.com/orgs/OpenMZD/discussions" target="_blank" rel="noopener">Discussions</a>
         <a href="https://github.com/OpenMZD" target="_blank" rel="noopener">GitHub</a>
         <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to light theme">
@@ -300,10 +302,10 @@ python3 -m serial.tools.miniterm --rts 0 --dtr 0 --eol CR UART_PORT 115200</code
           </details>
 
           <p><strong>Serial console &amp; firmware access:</strong> Read-only UART receive works immediately without logging in. Stock Mazda Connect firmware prints boot logs and a serial login prompt, though factory console access varies by firmware revision (v70+ restricts stock serial login). Booting or testing OpenMZD images from USB does not require stock UART credentials.</p>
-          <p><strong>Testing OpenMZD on your bench:</strong> Once the display powers on cleanly, prepare a FAT32 Live-USB drive using <a href="https://openmzd.github.io/mzd-kit/" target="_blank" rel="noopener"><code>mzd-kit</code></a> or try <a href="https://github.com/OpenMZD/greenlight" target="_blank" rel="noopener">Greenlight OS</a> with zero permanent writes to internal storage. Under <code>mzd-kit</code> and Greenlight, full kernel/userspace serial logs and optional USB-Ethernet SSH are available for rapid bench iteration.</p>
+          <p><strong>Testing OpenMZD on your bench:</strong> Once the display powers on cleanly, unzip a universal <code>-usb.zip</code> bundle (carrying a verified single-file <code>.mzd</code> OS image) onto a FAT32 USB drive using <a href="../getting-started/">Getting Started</a>, <a href="https://openmzd.github.io/mzd-kit/" target="_blank" rel="noopener"><code>mzd-kit</code></a>, or <a href="https://github.com/OpenMZD/greenlight" target="_blank" rel="noopener">Greenlight OS</a> to boot <strong>Try Once</strong> with zero permanent writes to internal storage. Under <code>mzd-kit</code> and Greenlight, full kernel/userspace serial logs and optional USB-Ethernet SSH are available for rapid bench iteration.</p>
 
           <div class="bench-next-row">
-            <p class="next-link">Once it boots: <a href="https://openmzd.github.io/mzd-kit/" target="_blank" rel="noopener">Explore the mzd-kit onboarding &amp; Live-USB guide &rarr;</a></p>
+            <p class="next-link">Once it boots: <a href="../getting-started/">Read the Getting Started: Install, Upgrade &amp; Recovery guide &rarr;</a></p>
             <a class="cta-link" href="../">&larr; Back to OpenMZD Overview</a>
           </div>
         </section>
@@ -333,6 +335,8 @@ python3 -m serial.tools.miniterm --rts 0 --dtr 0 --eol CR UART_PORT 115200</code
       </span>
       <div class="footer-links">
         <a href="../">Overview</a>
+        <a href="../getting-started/">Getting Started</a>
+        <a href="https://discord.gg/kSDvCh2GH" target="_blank" rel="noopener">Discord</a>
         <a href="https://github.com/OpenMZD" target="_blank" rel="noopener">GitHub Org</a>
         <a href="https://github.com/orgs/OpenMZD/discussions" target="_blank" rel="noopener">Discussions</a>
         <a href="https://github.com/OpenMZD/docs" target="_blank" rel="noopener">Edit Docs</a>

@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Getting Started: Install, Upgrade &amp; Recovery &middot; OpenMZD Docs</title>
+  <meta name="description" content="Plain-English onboarding guide for Gen-1 Mazda Connect: supported models and stock firmware, two canonical v0.6.0 artifacts (-usb.zip and .mzd), 30-second upgrades, Boot Menu recovery, 0-byte-diff Restore Factory, and drive diagnostics.">
+  <link rel="icon" type="image/svg+xml" href="../assets/openmzd-monogram.svg">
+  <script>try{if(localStorage.getItem('openmzd-theme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(_){}</script>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../">
+        <img class="brand-icon" src="../assets/openmzd-monogram.svg" alt="" width="30" height="30">
+        <span class="brand-title">OpenMZD</span>
+        <span class="brand-sub">Docs</span>
+      </a>
+
+      <nav class="nav-pills" aria-label="Primary documentation">
+        <a class="nav-pill" href="../">Overview</a>
+        <a class="nav-pill active" href="./" aria-current="page">Getting Started</a>
+        <a class="nav-pill" href="../bench-setup/">Bench Setup</a>
+      </nav>
+
+      <div class="topbar-meta">
+        <a href="https://discord.gg/kSDvCh2GH" target="_blank" rel="noopener">Discord</a>
+        <a href="https://github.com/orgs/OpenMZD/discussions" target="_blank" rel="noopener">Discussions</a>
+        <a href="https://github.com/OpenMZD" target="_blank" rel="noopener">GitHub</a>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to light theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
+          </svg>
+          <span class="theme-label">Light</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="page-main">
+    <div class="guide-wrap">
+      <div class="guide-crumb"><a href="../">&larr; OpenMZD Docs</a> / Getting Started</div>
+
+      <h1>Install, Upgrade &amp; Recovery Guide</h1>
+
+      <div class="guide-body">
+        <p class="guide-intro">Everything a Gen-1 Mazda Connect owner or car tester needs for <code>mzd-kit v0.6.0</code> and Greenlight OS: supported cars and stock firmware, zero-brick isolation, single-file <code>.mzd</code> bundles, 30-second upgrades, 0-byte-diff Restore Factory, and drive logs.</p>
+
+        <nav class="guide-jumps" aria-label="Guide sections">
+          <a href="#before-you-start">Before you start</a>
+          <a href="#safety">Zero-brick safety</a>
+          <a href="#artifacts">Release files</a>
+          <a href="#install">Try &amp; install</a>
+          <a href="#upgrade">Update &amp; upgrade</a>
+          <a href="#boot-menu">Boot menu &amp; recovery</a>
+          <a href="#restore-factory">Restore Factory &amp; .up</a>
+          <a href="#logs-and-bugs">Logs &amp; bugs</a>
+        </nav>
+
+        <!-- 01. BEFORE YOU START -->
+        <section id="before-you-start" class="guide-section">
+          <div class="guide-section-head"><span class="step-badge">01</span><h2>Before you start: cars, stock firmware &amp; expectations</h2></div>
+
+          <div class="guide-grid-2">
+            <section class="guide-card">
+              <span class="pill-tag pill-ok">Supported Hardware</span>
+              <h3>Gen-1 Mazda Connect (7&Prime; dash-top screen)</h3>
+              <ul>
+                <li><strong>Mazda3</strong> (2014&ndash;2018: primary car-verified platform on 2016 NA)</li>
+                <li><strong>Mazda6</strong> (2016&ndash;2021) &middot; <strong>CX-3</strong> (2016&ndash;2021)</li>
+                <li><strong>CX-5</strong> (2016&ndash;2020) &middot; <strong>CX-9</strong> (2016&ndash;2020)</li>
+                <li><strong>MX-5 Miata</strong> (2016&ndash;2023) &middot; <strong>Mazda2 / Scion iA / Toyota Yaris iA</strong> (2016&ndash;2020)</li>
+              </ul>
+              <p><strong>Not supported:</strong> Gen-2 widescreen <code>8.8&Prime;</code>/<code>10.25&Prime;</code> systems (2019+ Mazda3, CX-30, CX-50, 2021+ CX-5/CX-9, 2024+ MX-5).</p>
+              <p><strong>Built-in Wi-Fi hardware:</strong> The Gen-1 CMU&rsquo;s soldered TI <code>WL1285Q</code> radio (<code>wlan0</code>) is <strong>2.4&nbsp;GHz-only</strong> on Mazda&rsquo;s PCB (<code>dual_mode_select = 0x00</code>, channels 1&ndash;11, single-role firmware). Wireless CarPlay works on the stock USB hub with no retrofit hub required; 5&nbsp;GHz Wi-Fi requires an optional USB dongle on <code>wlan1</code>.</p>
+            </section>
+
+            <section class="guide-card">
+              <span class="pill-tag pill-info">Supported Stock Firmware</span>
+              <h3>Mazda Connect <code>74.00.324A</code>, <code>74.00.333A</code> &amp; <code>70.00.367A</code></h3>
+              <ul>
+                <li><strong>NA &amp; EU:</strong> <code>74.00.324A</code> <em>(NA live-proven on real car &amp; bench; EU layout &amp; bootloader allowlist verified, live EU hardware runs pending)</em></li>
+                <li><strong>4A / ADR (Australia &amp; RoW):</strong> <code>74.00.333A</code> <em>(layout, dynamic <code>7,791</code>-sector TOOB &amp; bootloader allowlist verified, live 4A hardware runs pending)</em></li>
+                <li><strong>Late v70:</strong> <code>70.00.367A</code> <em>(kernel symbol gate &amp; <code>IBC 1.68.17</code> allowlist verified, live hardware runs pending)</em></li>
+              </ul>
+              <p><strong>Running older <code>v55</code>, <code>v59</code>, or early <code>v70</code>?</strong> Update Stock Mazda Connect to <code>v74</code> first. Before loading <code>oc_kexec_jump.ko</code>, <code>mzd-bootstrap</code> checks <code>/proc/kallsyms</code> and read-only SPI-NOR <code>mtd0..mtd3</code> hashes; unsupported versions are calmly refused with <strong>0 bytes written</strong>.</p>
+            </section>
+          </div>
+
+          <div class="guide-grid-2" style="margin-top:16px;">
+            <section class="guide-card">
+              <span class="pill-tag pill-ok">Works Today in Greenlight</span>
+              <h3>Daily-driver essentials</h3>
+              <ul>
+                <li>Instant <strong>Wireless CarPlay</strong> via <code>cprxd</code> on the stock factory USB hub (zero hardware retrofit)</li>
+                <li>Native <strong>FM/RDS radio</strong>, lossless USB audio (FLAC / MP3 / WAV), and factory <strong>Bose DSP</strong></li>
+                <li>Physical <strong>Commander knob</strong>, steering-wheel controls, day/night brightness, and automatic <strong>FMVSS 111 backup camera</strong></li>
+                <li>Optional offline maps on a removable SD card or USB drive, plus 1-click fallback to untouched Stock Mazda Connect anytime</li>
+              </ul>
+            </section>
+
+            <section class="guide-card">
+              <span class="pill-tag pill-warn">Honest Gaps vs Stock Mazda Connect</span>
+              <h3>What stays in Stock for now</h3>
+              <ul>
+                <li><strong>Not yet supported:</strong> Wireless Android Auto (<code>aarxd</code> is in active design), wired CarPlay (wireless only today), AM radio / SiriusXM / HD Radio / CD player, factory Mazda offline navigation, standalone non-CarPlay Bluetooth HFP/A2DP audio, and Mazda factory apps (Fuel Economy Monitor, SiriusXM Traffic).</li>
+                <li><strong>Vehicle &amp; maintenance settings:</strong> Door locks, lighting, wipers, and oil/tire maintenance resets are not yet built into Greenlight. Track service intervals separately or boot Stock Mazda Connect from the Boot Menu whenever you need them.</li>
+              </ul>
+            </section>
+          </div>
+        </section>
+
+        <!-- 02. ZERO-BRICK SAFETY -->
+        <section id="safety" class="guide-section">
+          <div class="guide-section-head"><span class="step-badge">02</span><h2>Why you cannot brick your car</h2></div>
+          <p><code>mzd-kit</code> isolates the unbrickable hardware boundary at the bootloader and kernel block layer, while keeping Stock Mazda Connect completely intact on internal storage.</p>
+
+          <div class="guide-grid-2">
+            <section class="guide-card">
+              <h3>What is permanently off-limits (0 bytes changed, forever)</h3>
+              <ul>
+                <li><strong>Permanent factory bootloader chip</strong> (<code>SPI-NOR mtd0..mtd8</code>): Disabled in Linux kernel Kconfig/DTS and bare-metal Stage&nbsp;1; read strictly <code>O_RDONLY</code> for preflight allowlist checks only.</li>
+                <li><strong>Processor factory fuses</strong> (<code>OCOTP</code> eFuses): Permanently disabled.</li>
+                <li><strong>Factory car settings &amp; licenses</strong> (<code>mmcblk0p2</code>), <code>mmcblk0boot0</code>, <code>mmcblk0rpmb</code>, and Stock Mazda Connect rootfs (<code>/dev/ffx01</code>): Never overwritten or modified (kernel hard-RO at runtime).</li>
+                <li><strong>Factory Mazda Connect kernel sectors</strong> (<code>/dev/ffx00</code> Stock <code>TOOB</code> window): Dynamically probed per car and SHA-256 verified before and after every write.</li>
+              </ul>
+            </section>
+
+            <section class="guide-card">
+              <h3>Two-Stage storage budget &amp; fault protection</h3>
+              <ul>
+                <li><strong>Tiny bare-metal Stage&nbsp;1</strong> (<code>boot/loader.bin</code>, <code>~77&ndash;82&nbsp;KiB</code> actual, <code>&le; 256&nbsp;KiB</code> cap) lives alone in unused <code>/dev/ffx00</code> tail space and flashes in <code>~2&nbsp;s</code>.</li>
+                <li><strong>Kernel-RO <code>16&nbsp;MiB</code> Stage&nbsp;2</strong> (<code>mmcblk0p3</code>) holds Pure-Stock-<code>3.0.35</code> recovery (<code>boot/recovery.cpio.* &le; 12&nbsp;MiB</code>) plus your car&rsquo;s own exact factory backups.</li>
+                <li><strong>Dedicated OS partition</strong> (<code>mmcblk0p4</code>, <code>512&ndash;1,968&nbsp;MiB</code> by region; <code>os/zImage+board.dtb &le; 16&nbsp;MiB</code>, <code>os/initramfs &le; 64&nbsp;MiB</code>, target <code>&le; 192&nbsp;MiB</code> OS for worldwide EU headroom) mounts <code>os/rootfs</code> read-only during driving.</li>
+                <li><strong>Live hardware fault-injection proven:</strong> Automatic 3-strike <code>MZB1 v2</code> rollback, <code>11.0&nbsp;V</code> battery floor, FMVSS 111 reverse camera priority, zero-mutation Stock USB bootstrapping, and hard <code>0.000&nbsp;W</code> bench power cuts verified across install, partition resize, OS swap, and Restore Factory.</li>
+              </ul>
+            </section>
+          </div>
+        </section>
+
+        <!-- 03. RELEASE FILES -->
+        <section id="artifacts" class="guide-section">
+          <div class="guide-section-head"><span class="step-badge">03</span><h2>Two canonical release files (<code>v0.6.0+</code>)</h2></div>
+          <p>Every Greenlight (or custom <code>mzd-kit</code> OS) release ships two clearly separated artifacts. Pick the one that matches your car today:</p>
+
+          <div class="guide-grid-2">
+            <section class="guide-card guide-card-accent">
+              <span class="pill-tag pill-accent">First-Time Install &middot; Try Once &middot; v0.5.2 Upgrade</span>
+              <h3><code>greenlight-&lt;ver&gt;-usb.zip</code></h3>
+              <p>The <strong>universal FAT32 USB stick archive</strong> for unmodified Stock Mazda Connect cars <em>and</em> existing <code>v0.5.2</code> / <code>rc11</code> cars upgrading to <code>v0.6.0</code> via Mazda Connect.</p>
+              <ul>
+                <li><strong>Unzip directly to the top level (root) of a FAT32 USB drive</strong> &mdash; never into a subfolder.</li>
+                <li>Contains the verified single-file <code>.mzd</code> bundle (stored uncompressed), the zero-mutation Stock USB bootstrapper (<code>mzd-bootstrap/</code>, <code>tweaks.sh</code>, Stock trigger files), and a 4-step <code>INSTALL.txt</code> quick guide.</li>
+                <li><strong>Do not unzip the <code>.mzd</code> file</strong> inside, and keep the small trigger files intact.</li>
+              </ul>
+            </section>
+
+            <section class="guide-card">
+              <span class="pill-tag pill-info">Returning v0.6.0+ Users</span>
+              <h3><code>greenlight-&lt;ver&gt;.mzd</code></h3>
+              <p>The <strong>single-file OS bundle</strong> (schema v2) for cars already running <code>mzd-kit v0.6.0+</code>.</p>
+              <ul>
+                <li><strong>Wi-Fi OTA (recommended):</strong> Upload this single <code>.mzd</code> file over Wi-Fi through the Companion Web App (<code>http://greenlight.local/</code>).</li>
+                <li><strong>Stage&nbsp;2 Boot Menu USB update:</strong> Copy this single <code>.mzd</code> file onto the root of any FAT32 USB drive and select it from the <strong>Hold Back</strong> Boot Menu.</li>
+                <li>No extra trigger files or manual unzipping required once <code>v0.6.0</code> Stage&nbsp;2 is installed.</li>
+              </ul>
+            </section>
+          </div>
+        </section>
+
+        <!-- 04. FIRST-TIME INSTALL & TRY ONCE -->
+        <section id="install" class="guide-section">
+          <div class="guide-section-head"><span class="step-badge">04</span><h2>First-time install &amp; Try Once</h2></div>
+          <p>Zero serial cables, zero soldering, and zero modifications to Stock Mazda Connect&rsquo;s rootfs. Preparing the stick matches the 4-step <code>INSTALL.txt</code> bundled inside <code>greenlight-&lt;ver&gt;-usb.zip</code>:</p>
+
+          <ol class="step-grid">
+            <li><strong>Format USB as FAT32</strong><span>Use a reliable USB flash drive formatted <strong>FAT32 (MBR)</strong> with at least <strong>3&nbsp;GB free</strong> (for the temporary backup during first-time install).</span></li>
+            <li><strong>Unzip to USB root</strong><span>Extract all files and folders from <code>greenlight-&lt;ver&gt;-usb.zip</code> directly to the top level. Keep trigger files intact and do not unzip the <code>.mzd</code> file.</span></li>
+            <li><strong>Plug in while parked</strong><span>Start the engine (recommended for install) or turn ignition to <strong>ACC ON</strong>, wait for Mazda Connect to finish loading, stay out of Reverse, and plug the USB stick in.</span></li>
+            <li><strong>Choose Try or Install</strong><span>On the native Mazda prompt (<code>Cancel</code> &middot; <code>Try Once</code> &middot; <code>Install</code>), pick <strong>Try Once</strong> (zero writes) or <strong>Install</strong> (daily-driver setup).</span></li>
+          </ol>
+
+          <div class="guide-grid-2">
+            <section class="guide-card">
+              <h3>Try Once (zero internal writes)</h3>
+              <p>Boots straight from USB into RAM in <code>~12&nbsp;s</code> with <strong>0 bytes written</strong> to internal eMMC or flash. Verify your display, audio, backup camera, and CarPlay risk-free. Unplug the USB drive and restart anytime to return straight to Stock Mazda Connect.</p>
+            </section>
+
+            <section class="guide-card">
+              <h3>First-time Install (<code>~3.15&nbsp;s</code> daily cold boot)</h3>
+              <p>Reboots cleanly into standalone Stage&nbsp;2 (<code>mzd-boot</code>), runs read-only Storage Guards + <code>mtd0..mtd3</code> allowlist + <code>&ge; 11.0&nbsp;V</code> checks, backs up Mazda Connect&rsquo;s <code>mmcblk0p1</code> to <code>MZD_RECOVERY/</code> on USB, carves <code>p3</code> (16&nbsp;MiB RO) + <code>p4</code> once, installs the OS, and flashes tiny Stage&nbsp;1 in <code>~2&nbsp;s</code>. When <strong>Install Complete</strong> appears, <strong>unplug the USB stick first</strong> (unlocking <strong>Restart</strong>) and press Commander <strong>OK</strong>.</p>
+            </section>
+          </div>
+
+          <div class="table-scroll">
+            <table class="guide-table" aria-label="Regional first-time install duration and eMMC storage budget">
+              <thead>
+                <tr>
+                  <th>Region &amp; Stock Version</th>
+                  <th>Stock <code>p1</code> Used</th>
+                  <th>First-Time Install &amp; Restore Time</th>
+                  <th><code>p1</code> Shrink Floor</th>
+                  <th><code>p4</code> OS Space</th>
+                  <th>Hardware Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>NA</strong> &middot; <code>74.00.324A</code></td>
+                  <td class="num">877 MiB</td>
+                  <td class="num">~6 min</td>
+                  <td class="num">&ge; 920 MiB</td>
+                  <td class="num">1,968 MiB</td>
+                  <td><span class="pill-tag pill-ok" style="margin:0;">Car &amp; Bench Proven</span></td>
+                </tr>
+                <tr>
+                  <td><strong>4A / ADR</strong> &middot; <code>74.00.333A</code></td>
+                  <td class="num">1,979 MiB</td>
+                  <td class="num">~13 min</td>
+                  <td class="num">&ge; 1,980 MiB</td>
+                  <td class="num">812 MiB</td>
+                  <td><span class="pill-tag pill-warn" style="margin:0;">Layout Verified &middot; Live Pending</span></td>
+                </tr>
+                <tr>
+                  <td><strong>EU</strong> &middot; <code>74.00.324A</code></td>
+                  <td class="num">2,413 MiB</td>
+                  <td class="num">~16 min</td>
+                  <td class="num">&ge; 2,415 MiB</td>
+                  <td class="num">512 MiB</td>
+                  <td><span class="pill-tag pill-warn" style="margin:0;">Layout Verified &middot; Live Pending</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout callout-warn">
+            <strong>During multi-minute steps (First-Time Install &amp; Restore Factory):</strong> All three regional durations fit inside Mazda&rsquo;s ~25-minute ACC auto-shutoff, and realistic size-based timing + live <code>%</code> / ETA appear on screen. Still, while <strong>Do not turn off the car or remove USB/SD</strong> is shown, <strong>keep the engine running</strong> (or press the brake pedal / open the driver door every 5 minutes) so ACC power never drops midway.
+          </div>
+        </section>
+
+        <!-- 05. UPDATE & UPGRADE -->
+        <section id="upgrade" class="guide-section">
+          <div class="guide-section-head"><span class="step-badge">05</span><h2>Updating &amp; upgrading</h2></div>
+
+          <div class="callout callout-accent" style="margin-top:0; margin-bottom:16px;">
+            <p><strong>Already installed on <code>v0.5.2</code> / <code>rc11</code> (or earlier Two-Stage)? 30-second zero-uninstall upgrade to <code>v0.6.0</code>:</strong></p>
+            <p>You do <strong>not</strong> need to run Restore Factory. Prepare a standard <code>greenlight-&lt;ver&gt;-usb.zip</code> FAT32 stick (unzipped to USB root), then:</p>
+            <p><strong>1.</strong> <strong>Hold Back</strong> while booting &rarr; choose <strong>Boot Mazda Connect</strong> (<code>~10&nbsp;s</code>).<br>
+            <strong>2.</strong> Plug in the USB stick once Mazda Connect loads &rarr; tap <strong>Install</strong> (<code>~20&nbsp;s</code>).</p>
+            <p>Stage&nbsp;2 upgrades Stage&nbsp;1 and atomically swaps your OS on <code>p4</code> while preserving <code>mmcblk0p1</code>, <code>mmcblk0p2</code>, and all <code>p4:/mzd-boot/persist/</code> Bluetooth/CarPlay pairings and settings.</p>
+          </div>
+
+          <div class="guide-grid-2">
+            <section class="guide-card">
+              <span class="pill-tag pill-ok">Recommended (v0.6.0+)</span>
+              <h3>Wi-Fi OTA via Companion Web App</h3>
+              <ol>
+                <li>Download <strong><code>greenlight-&lt;ver&gt;.mzd</code></strong> onto your phone or laptop.</li>
+                <li>While parked, open <strong>Settings &rarr; System &rarr; Wi-Fi &amp; Updates</strong> in Greenlight and connect to the car (or join the same Home Wi-Fi), then open <code>http://greenlight.local/</code>.</li>
+                <li>Upload the single <code>.mzd</code> file. Greenlight verifies <code>p4</code> free space upfront (protecting tight EU <code>512&nbsp;MiB</code> partitions before upload), stages the file atomically to <code>p4:/mzd-boot/persist/mzd/staged-update.mzd</code>, and reboots into unattended Stage&nbsp;2 <code>ApplyStaged</code> (<code>~10&ndash;25&nbsp;s</code> atomic <code>os.next &rarr; os</code> swap, <strong>0</strong> Mazda <code>p1</code> writes).</li>
+              </ol>
+            </section>
+
+            <section class="guide-card">
+              <span class="pill-tag pill-info">USB Fallback (v0.6.0+)</span>
+              <h3>Stage&nbsp;2 Boot Menu USB update</h3>
+              <ol>
+                <li>Copy <strong><code>greenlight-&lt;ver&gt;.mzd</code></strong> directly to the root of any FAT32 USB stick (a full <code>-usb.zip</code> stick also works).</li>
+                <li>Plug the USB stick in while parked (or inside the <strong>Hold Back</strong> Boot Menu) and confirm <strong>Install</strong>.</li>
+                <li>Stage&nbsp;2 verifies SHA-256 digests, performs the power-cut-safe atomic swap in <code>~10&ndash;25&nbsp;s</code> with <strong>0</strong> Mazda <code>p1</code> writes (plus <code>~2&nbsp;s</code> only if Stage&nbsp;1 itself changed), and prompts you to unplug USB before restarting.</li>
+              </ol>
+            </section>
+          </div>
+        </section>
+
+        <!-- 06. BOOT MENU & RECOVERY -->
+        <section id="boot-menu" class="guide-section">
+          <div class="guide-section-head"><span class="step-badge">06</span><h2>Boot Menu, OS switching &amp; power-cut recovery</h2></div>
+          <p><code>mzd-boot</code> runs strictly standalone at boot off kernel-RO <code>mmcblk0p3</code>, with <code>0&nbsp;ms</code> overhead during normal drives and Commander-knob-only navigation (100% immune to cracked or ghost-touching screens).</p>
+
+          <div class="guide-grid-2">
+            <section class="guide-card">
+              <h3>Opening the Boot Menu &amp; setting your default</h3>
+              <ul>
+                <li><strong>Universal shortcut:</strong> <strong>Hold <code>Back</code> while booting</strong>. If the screen is frozen or black, hold <strong><code>Back + Nav + Mute</code></strong> for 10 seconds to trigger Mazda&rsquo;s hardware reset, then hold <strong><code>Back</code></strong> as it restarts.</li>
+                <li><strong>From inside Greenlight:</strong> Choose <strong>Settings &rarr; System &rarr; Boot Options&hellip;</strong> while parked.</li>
+                <li><strong>Switch OS anytime:</strong> Select <strong>Boot Greenlight</strong> (or your installed OS) or <strong>Boot Mazda Connect</strong>.</li>
+                <li><strong>Change default OS:</strong> Highlight an entry and press the console <strong>&#9733; Favorites</strong> button.</li>
+                <li><strong>Headless Stock escape:</strong> Dropping an empty 0-byte <code>boot-stock</code> file at the root of any FAT32 USB stick forces a direct boot into Stock Mazda Connect.</li>
+              </ul>
+            </section>
+
+            <section class="guide-card">
+              <h3>Automatic crash &amp; power-cut recovery</h3>
+              <ul>
+                <li><strong>3-strike trial rollback (<code>MZB1 v2</code>):</strong> Every fresh install or update boots under 3-strike trial protection. If an OS fails to start healthy 3 times in a row, Stage&nbsp;1 opens Stage&nbsp;2 Recovery automatically (<code>12&nbsp;s</code> countdown to preserved Stock Mazda Connect, or turn the knob to choose <strong>Boot Mazda Connect</strong>, <strong>Retry</strong>, or <strong>Restore Factory</strong>).</li>
+                <li><strong>Power cut during Install or Restore (<code>MZD_RECOVERY/</code>):</strong> Every checkpoint flushes <code>MZD_RECOVERY/p1-backup.tar</code>, factory MBR, factory Sector&nbsp;0, and <code>journal.toml</code> synchronously to USB/SD before touching internal storage. Keep the <strong>same</strong> USB/SD drive intact, plug it back in while parked, and choose <strong>Resume</strong>.</li>
+              </ul>
+              <p>If a hard cut marked the USB drive&rsquo;s FAT32 filesystem dirty, run First Aid / <code>chkdsk /f</code> / <code>fsck.vfat -a</code> on a computer <strong>without</strong> formatting or deleting <code>MZD_RECOVERY/</code>, then plug back in to <strong>Resume</strong>.</p>
+            </section>
+          </div>
+        </section>
+
+        <!-- 07. RESTORE FACTORY & OFFICIAL .UP UPDATES -->
+        <section id="restore-factory" class="guide-section">
+          <div class="guide-section-head"><span class="step-badge">07</span><h2>Restore Factory &amp; official Mazda <code>.up</code> updates</h2></div>
+          <p>Use <strong>Restore Factory</strong> only when selling the car, returning to 100% bone-stock Mazda Connect, or <strong>before</strong> installing an official Mazda <code>.up</code> firmware update. Never run Restore Factory just to update or switch custom OSes.</p>
+
+          <div class="guide-grid-2">
+            <section class="guide-card">
+              <span class="pill-tag pill-ok">0-Byte-Diff Proven on Live Hardware</span>
+              <h3>Restore Factory (zero laptop needed)</h3>
+              <ol>
+                <li>Plug in any ordinary FAT32 USB drive (or writable dash SD card) with at least <strong>3&nbsp;GB free</strong>. Existing unrelated files stay untouched; read-only factory Mazda Navigation SD cards are ignored automatically.</li>
+                <li><strong>Hold <code>Back</code> while booting</strong> (or choose <strong>Settings &rarr; System &rarr; Boot Options&hellip;</strong> while parked) &rarr; select <strong>Restore Factory</strong> &rarr; confirm (requires <code>&ge; 11.0&nbsp;V</code>; keep engine running or press brake / open driver door every 5 minutes).</li>
+                <li>Wait for <strong>Factory Restored</strong> (<code>~6&nbsp;min</code> NA / <code>~13&nbsp;min</code> 4A ADR / <code>~16&nbsp;min</code> EU), <strong>unplug the USB/SD drive</strong> to unlock <strong>Restart</strong>, and press Commander <strong>OK</strong>.</li>
+              </ol>
+              <p><strong>Verified live hardware receipt:</strong> Proven 0-byte-diff across all SPI-NOR <code>mtd0..mtd8</code>, full <code>22.9&nbsp;MiB</code> <code>/dev/ffx00</code> (Sector&nbsp;0, Stock window, and <code>0xFE</code> tail), 512&nbsp;B MBR, full <code>mmcblk0p1</code>, <code>mmcblk0p2</code>, <code>boot0</code>, and scrubbed <code>boot1</code> in <strong><code>5m&nbsp;46s</code></strong> on NA <code>74.00.324A</code> (plus mid-restore hard <code>0.000&nbsp;W</code> power-cut resume): <a href="https://github.com/OpenMZD/mzd-kit/issues/90#issuecomment-8294117332" target="_blank" rel="noopener">mzd-kit#90 live receipt &nearr;</a>.</p>
+            </section>
+
+            <section class="guide-card">
+              <span class="pill-tag pill-warn">Static Proven &middot; Live .up Hardware Run Pending</span>
+              <h3>Official Mazda <code>.up</code> firmware updates</h3>
+              <p><strong>Recommended:</strong> Always run <strong>Restore Factory</strong> <em>before</em> applying any official Mazda <code>.up</code> package so Mazda&rsquo;s updater starts from the full original <code>mmcblk0p1</code> partition table and clean <code>/dev/ffx00</code>.</p>
+              <p><strong>If an official <code>.up</code> was applied while <code>mzd-boot</code> was still installed:</strong> Mazda&rsquo;s updater overwrites <code>/dev/ffx00</code> Sector&nbsp;0 with the newer Stock kernel while leaving <code>p3</code>/<code>p4</code> intact (so <code>Hold Back</code> stops firing until Stage&nbsp;1 is restored). <code>mzd-boot</code> detects live <code>FactoryStock</code> Sector&nbsp;0 automatically:</p>
+              <ul>
+                <li><strong>Reinstall / update:</strong> Plug a full <code>-usb.zip</code> stick into Mazda Connect and tap <strong>Install</strong>. Stage&nbsp;2 verifies <code>mtd0..mtd3</code>, refreshes <code>p3:/mzd-boot/factory/*</code> and <code>MZF1</code> from the newer live <code>/dev/ffx00</code>, re-flashes Stage&nbsp;1, and updates <code>p4</code> (<code>~20&nbsp;s</code>). Pressing <strong>Back</strong> on Confirm opens the Main Menu so <strong>Restore Factory</strong> is never hidden.</li>
+                <li><strong>Clean uninstall after <code>.up</code>:</strong> Select <strong>Restore Factory</strong> from that Main Menu. Because live Sector&nbsp;0 is already newer <code>FactoryStock</code>, it preserves live Sector&nbsp;0 untouched, scrubs only orphaned tail bytes past the live Stock window, restores the factory MBR + full <code>p1</code>, and scrubs <code>boot1</code>.</li>
+              </ul>
+              <p><em>Honesty note:</em> Post-<code>.up</code> self-repair and safe Restore Factory are verified by static analysis and automated Rust tests; a live unmodified official <code>.up</code> hardware run is still <strong>pending</strong>.</p>
+            </section>
+          </div>
+        </section>
+
+        <!-- 08. LOGS & BUG REPORTS -->
+        <section id="logs-and-bugs" class="guide-section">
+          <div class="guide-section-head"><span class="step-badge">08</span><h2>Gathering logs &amp; reporting bugs</h2></div>
+
+          <div class="guide-grid-2">
+            <section class="guide-card">
+              <h3>Collect drive logs automatically (<code>MZD_DRIVE_DIAG</code>)</h3>
+              <ul>
+                <li><strong>USB stick or writable SD card:</strong> Create an empty 0-byte file named <code>MZD_DRIVE_DIAG</code> in the root directory of a FAT32 USB drive or SD card and leave it plugged in while driving. <code>mzd-diag</code> and <code>mzd-boot</code> automatically write zero-secret logs under <code>mzd-drive-logs/boot-NNN/</code> (and <code>mzd-drive-logs/latest/</code>) plus <code>mzd-boot.log</code>.</li>
+                <li><strong>Over Wi-Fi (no card pull):</strong> Open <code>http://greenlight.local/</code> in the Companion Web App while parked and download recent drive logs directly to your phone or laptop.</li>
+              </ul>
+              <p>Logs never include passwords or keys, and automatically record build versions, Bose/amp trim, and hardware metadata &mdash; you do not need to look them up by hand.</p>
+            </section>
+
+            <section class="guide-card">
+              <h3>Where to file an issue</h3>
+              <p>Just describe what happened, roughly when it happened, and attach the matching <code>mzd-drive-logs/boot-NNN/</code> bundle (or Companion log archive):</p>
+              <ul>
+                <li><a href="https://github.com/OpenMZD/mzd-kit/issues" target="_blank" rel="noopener"><strong>OpenMZD/mzd-kit</strong> &nearr;</a> &mdash; Bootloader, USB install/restore, car hardware/VIP/CAN, power/ACC, backup camera, VPU, Wi-Fi/Bluetooth daemon.</li>
+                <li><a href="https://github.com/OpenMZD/cprxd/issues" target="_blank" rel="noopener"><strong>OpenMZD/cprxd</strong> &nearr;</a> &mdash; Wireless CarPlay connection, projection audio, touch/Commander HID, iAP2/location.</li>
+                <li><a href="https://github.com/OpenMZD/greenlight/issues" target="_blank" rel="noopener"><strong>OpenMZD/greenlight</strong> &nearr;</a> &mdash; UI/HUD rendering, FM radio, USB music, offline maps, Companion Web App, app settings.</li>
+              </ul>
+            </section>
+          </div>
+
+          <details class="guide-detail">
+            <summary>Deep engineering &amp; recovery references</summary>
+            <ul>
+              <li><a href="https://github.com/OpenMZD/mzd-kit/blob/main/docs/MZD_BOOT_GUIDE.md" target="_blank" rel="noopener"><code>mzd-kit/docs/MZD_BOOT_GUIDE.md</code></a> &mdash; Full standalone <code>mzd-boot</code> manual and measured timings.</li>
+              <li><a href="https://github.com/OpenMZD/mzd-kit/blob/main/docs/FACTORY_RECOVERY.md" target="_blank" rel="noopener"><code>mzd-kit/docs/FACTORY_RECOVERY.md</code></a> &mdash; Stage-by-stage power-cut matrix and step-by-step official <code>.up</code> fallback procedure.</li>
+              <li><a href="https://github.com/OpenMZD/mzd-kit/blob/main/docs/SAFETY_AND_RELIABILITY.md" target="_blank" rel="noopener"><code>mzd-kit/docs/SAFETY_AND_RELIABILITY.md</code></a> &mdash; Atomic <code>/dev/ffx00</code> cutover, kernel Patch <code>0010</code> write fences, and DPS-150 bench power-cut receipts.</li>
+              <li><a href="https://github.com/OpenMZD/mzd-kit/blob/main/docs/BUILD_AN_OS.md" target="_blank" rel="noopener"><code>mzd-kit/docs/BUILD_AN_OS.md</code></a> &mdash; Developer guide for building, simulating (<code>mzd-vm</code>), and packing custom OSes into <code>.mzd</code> bundles.</li>
+            </ul>
+          </details>
+
+          <div class="guide-next-row">
+            <a class="cta-link" href="../">&larr; Back to OpenMZD Overview</a>
+            <a class="cta-link" href="../bench-setup/">Building a desk test bench? Wire a Mazda bench &rarr;</a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span class="footer-brand">
+        <img src="../assets/openmzd-monogram.svg" alt="" width="20" height="20">
+        <span>OpenMZD &middot; GNU GPL-3.0-or-later</span>
+      </span>
+      <div class="footer-links">
+        <a href="../">Overview</a>
+        <a href="./">Getting Started</a>
+        <a href="../bench-setup/">Bench Setup</a>
+        <a href="https://discord.gg/kSDvCh2GH" target="_blank" rel="noopener">Discord</a>
+        <a href="https://github.com/orgs/OpenMZD/discussions" target="_blank" rel="noopener">Discussions</a>
+        <a href="https://github.com/OpenMZD/docs" target="_blank" rel="noopener">Source</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/theme.js"></script>
+</body>
+</html>

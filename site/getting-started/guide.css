@@ -1,0 +1,455 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+/* Getting Started guide styles, sharing OpenMZD Dark Obsidian and Light Paper tokens. */
+
+.guide-wrap {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 40px 28px 84px;
+}
+
+.guide-crumb {
+  margin-bottom: 14px;
+  font-size: 13px;
+  color: var(--dim);
+}
+
+.guide-crumb a {
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.guide-crumb a:hover {
+  color: var(--accent-hi);
+}
+
+.guide-wrap h1 {
+  margin: 0 0 10px;
+  color: var(--text-strong);
+  font-size: clamp(28px, 4vw, 38px);
+  line-height: 1.12;
+  font-weight: 750;
+  letter-spacing: -0.035em;
+}
+
+.guide-body {
+  --ok: #5cd6a6;
+  --ok-bg: rgba(92, 214, 166, 0.12);
+  --ok-border: rgba(92, 214, 166, 0.34);
+  --warn: #f4c96b;
+  --warn-bg: rgba(244, 201, 107, 0.12);
+  --warn-border: rgba(244, 201, 107, 0.34);
+  --info: #8ec5ff;
+  --info-bg: rgba(142, 197, 255, 0.11);
+  --info-border: rgba(142, 197, 255, 0.32);
+}
+
+[data-theme="light"] .guide-body {
+  --ok: #126b4b;
+  --ok-bg: rgba(18, 107, 75, 0.09);
+  --ok-border: rgba(18, 107, 75, 0.30);
+  --warn: #8a5600;
+  --warn-bg: rgba(138, 86, 0, 0.09);
+  --warn-border: rgba(138, 86, 0, 0.30);
+  --info: #195694;
+  --info-bg: rgba(25, 86, 148, 0.08);
+  --info-border: rgba(25, 86, 148, 0.28);
+}
+
+.guide-intro {
+  font-size: 16.5px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 0 0 22px;
+  max-width: 760px;
+}
+
+.guide-jumps {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 34px;
+}
+
+.guide-jumps a {
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.guide-jumps a:hover,
+.guide-jumps a:focus-visible {
+  background: var(--bg-subtle);
+  border-color: var(--accent-border);
+  color: var(--text-strong);
+}
+
+.guide-section {
+  margin-block: 36px 48px;
+  scroll-margin-top: calc(var(--topbar-h) + 20px);
+}
+
+.guide-section-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.guide-section-head h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 720;
+  letter-spacing: -0.02em;
+  color: var(--text-strong);
+}
+
+.step-badge {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 750;
+  border: 1px solid var(--accent-border);
+  background: var(--accent-soft);
+  border-radius: 6px;
+  padding: 2px 7px;
+  color: var(--accent-hi);
+}
+
+.guide-section > p {
+  font-size: 14.5px;
+  color: var(--muted);
+  margin: 10px 0 14px;
+}
+
+.guide-section > p strong {
+  color: var(--text-strong);
+}
+
+.guide-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.guide-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  background: var(--bg-elev);
+  min-width: 0;
+}
+
+.guide-card-accent {
+  border-color: var(--accent-border);
+}
+
+.guide-card h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--text-strong);
+}
+
+.guide-card p {
+  margin: 8px 0 0;
+  font-size: 13.8px;
+  line-height: 1.58;
+  color: var(--muted);
+}
+
+.guide-card p:first-of-type {
+  margin-top: 0;
+}
+
+.guide-card p strong,
+.guide-card li strong {
+  color: var(--text-strong);
+}
+
+.guide-card ul,
+.guide-card ol {
+  margin: 10px 0 0;
+  padding-left: 20px;
+  font-size: 13.8px;
+  color: var(--muted);
+}
+
+.guide-card li {
+  margin-bottom: 6px;
+  line-height: 1.55;
+}
+
+.guide-card li:last-child {
+  margin-bottom: 0;
+}
+
+.pill-tag {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.pill-ok {
+  color: var(--ok);
+  background: var(--ok-bg);
+  border: 1px solid var(--ok-border);
+}
+
+.pill-warn {
+  color: var(--warn);
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+}
+
+.pill-info {
+  color: var(--info);
+  background: var(--info-bg);
+  border: 1px solid var(--info-border);
+}
+
+.pill-accent {
+  color: var(--accent-hi);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+}
+
+.callout {
+  margin: 16px 0 0;
+  padding: 14px 18px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--info);
+  border-radius: 8px;
+  background: var(--bg-subtle);
+  font-size: 13.8px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.callout strong {
+  color: var(--text-strong);
+}
+
+.callout-warn {
+  border-left-color: var(--warn);
+}
+
+.callout-ok {
+  border-left-color: var(--ok);
+}
+
+.callout-accent {
+  border-left-color: var(--accent);
+}
+
+.callout p {
+  margin: 6px 0 0;
+}
+
+.callout p:first-child {
+  margin-top: 0;
+}
+
+.step-grid {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 18px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  counter-reset: gsteps;
+}
+
+.step-grid li {
+  margin: 0;
+  border-top: 3px solid var(--accent);
+  padding-top: 10px;
+  font-size: 14px;
+  color: var(--text-strong);
+}
+
+.step-grid li strong::before {
+  counter-increment: gsteps;
+  content: counter(gsteps) ". ";
+  font-family: var(--mono);
+  color: var(--accent-hi);
+}
+
+.step-grid span {
+  display: block;
+  font-size: 13px;
+  line-height: 1.55;
+  margin-top: 5px;
+  color: var(--muted);
+}
+
+.table-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-elev);
+  margin: 16px 0 0;
+}
+
+.guide-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.guide-table th,
+.guide-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border-subtle);
+  line-height: 1.5;
+}
+
+.guide-table th {
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--dim);
+  background: var(--bg-subtle);
+}
+
+.guide-table td {
+  color: var(--muted);
+}
+
+.guide-table td strong {
+  color: var(--text-strong);
+}
+
+.guide-table tr:last-child td {
+  border-bottom: none;
+}
+
+.guide-table .num {
+  font-family: var(--mono);
+  white-space: nowrap;
+  color: var(--text);
+}
+
+.guide-detail {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 13px 18px;
+  margin: 16px 0 0;
+  font-size: 13.8px;
+  background: var(--bg-elev);
+  color: var(--muted);
+}
+
+.guide-detail summary {
+  position: relative;
+  font-weight: 650;
+  color: var(--text-strong);
+  cursor: pointer;
+  margin: 0;
+  padding: 0 24px 0 0;
+  list-style: none;
+}
+
+.guide-detail summary::-webkit-details-marker {
+  display: none;
+}
+
+.guide-detail summary::after {
+  content: "+";
+  position: absolute;
+  right: 0;
+  top: -1px;
+  font-family: var(--mono);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--accent-hi);
+}
+
+.guide-detail[open] summary::after {
+  content: "\2212";
+}
+
+.guide-detail[open] summary {
+  margin-bottom: 10px;
+}
+
+.guide-detail p {
+  margin: 8px 0 0;
+  line-height: 1.58;
+}
+
+.guide-detail ul {
+  margin: 8px 0 2px;
+  padding-left: 20px;
+}
+
+.guide-detail li {
+  margin-bottom: 6px;
+  line-height: 1.55;
+}
+
+.guide-detail li strong,
+.guide-detail p strong {
+  color: var(--text-strong);
+}
+
+.guide-next-row {
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 18px;
+  font-size: 14px;
+}
+
+@media (max-width: 780px) {
+  .guide-wrap {
+    padding: 28px 18px 60px;
+  }
+  .guide-grid-2 {
+    grid-template-columns: 1fr;
+  }
+  .step-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .step-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  .guide-jumps,
+  .guide-crumb {
+    display: none !important;
+  }
+  .guide-wrap {
+    max-width: none;
+    padding: 0;
+  }
+  .guide-card,
+  .callout,
+  .table-scroll {
+    break-inside: avoid;
+  }
+}

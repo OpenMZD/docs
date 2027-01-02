@@ -418,8 +418,12 @@ pre code {
 /* Guides & Community Strip */
 .ov-guide-grid {
   display: grid;
-  grid-template-columns: 1.3fr 1fr;
+  grid-template-columns: 1fr 1fr;
   gap: 14px;
+}
+
+.ov-card-wide {
+  grid-column: 1 / -1;
 }
 
 .ov-card {
@@ -550,12 +554,19 @@ pre code {
 }
 
 @media (max-width: 620px) {
+  .topbar-inner {
+    padding: 0 14px;
+    gap: 10px;
+  }
+  .brand-title {
+    font-size: 14px;
+  }
   .topbar-meta a {
     display: none;
   }
   .nav-pill {
-    padding: 5px 11px;
-    font-size: 12.5px;
+    padding: 4px 9px;
+    font-size: 12px;
   }
   .theme-toggle span {
     display: none;
